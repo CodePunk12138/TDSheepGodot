@@ -10,7 +10,6 @@
 
 - [项目计划](PROJECT_PLAN.md) — 目标、里程碑、当前重点和发布标准
 - [内容结构](CONTENT_STRUCTURE.md) — 大本营、选关、前线及公共系统的模块清单
-- [UI 手册：Anchor、Pivot 与图形坐标原点](UI_ANCHOR_PIVOT_MANUAL.md) — 标记定位、pivot 与地图/木框坐标的注意事项
 - [每日进展](PROGRESS.md) — 按日期记录的开发日志
 
 ## 当前进度（概览）
