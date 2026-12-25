@@ -41,6 +41,7 @@
 - 静态审计 57 个原版攻击特效入口，确认业务代码与 JSON 写出的 effect/status/sign id 都有烘焙资源，无资源 id 断链。
 - **补齐 Boss 出场特效 `effectBoss`**：原版在 Boss／随机 Boss 的 `aliveStep == 25`、非镜像时，于朝向前方 `lastSpeed × 18`、`focusHeight` 高度播放一次。现接入 Boss 与随机 Boss，普通怪和镜像不播，同单位只播一次。`boss_arrival_fx_check` 9 PASS。
 - 修正 `effectHedian` 的 pivot 漏项：重新运行原版 pivot 提取，注册表从 56 更新为 57 项，`wolf_skill_fx_check` 恢复通过。
+- 完整关键清单又暴露 `effectHedian` 只有1x：现从原版8个SVG补烘2x(382×266)、3x(573×399)各8帧及对应SpriteFrames，重新导入后57个特效×三档的尺寸/pivot几何全部通过。
 - 逐项对照镜像、乌云、治疗、闪烁、嘲讽、召唤、诅咒、复活、链接等调用点，确认多目标各播一次／施法开始与完成时机等；`effectCrit` 由独立暴击动画通道使用，不属于缺失。
 - **接回传送全流程表现 `teleport`**：原版只在非 m6 地图的传送入口和出口各播一次。现实际跳转时在入口格、出口格中心各播一次原版帧动画，z0 世界单位层；首次到达传送点后狼身 alpha→0.1、双轴 scale→0.7 各用 0.4 秒线性淡出，出口再用 0.4 秒从当前值恢复到 1。`teleport_effect_check` 8 PASS，传送规则与运行时回归继续通过；不改寻路/落点/移动时间。
 - 剩余未定项：`effectSneerOne` 及编号 `effect201..204`／`220..223` 尚未从原版调用点确认归属；不把“有资源”直接当必须播放。
@@ -55,7 +56,7 @@
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
 - 新测试已加入关键回归清单；全工程 headless 解析 0 错误。
-- 本轮直接运行的回归通过：`hud_legacy_cleanup_check`、`hud_skin_check`、`icon_bubble_check`、`morph_check`、`build_cards_layout_check`、`battle_interaction_check`、`battle_entry_check`、`knockback_vector_check`、`defense_tiers_check`、`upgrade_scaffold_check`、`gold_delta_style_check`、`trap_fx_check`、`mechanism_art_check`、`map_props_texture_check`、`texp_daily_limit_check`、`item_stack_cap_check`、`effectBoss`／`cast_filter_check`／`invisible_fade_check`／`tower_status_filter_check`、`wolf_skill_fx_check`、`tower_effect_check`、`cloud_target_check`、`build_presentation_check`、`generated_unit_appearance_check`、`hidden_immunity_check`、`wolf_skill_check`、`boss_invasion_check`、`architecture_check`。本次没有宣称重跑完整关键清单全部条目。
+- 收尾时从头运行完整关键回归清单：**156 通过／0 失败／共 156**。期间修复了 `run_key_tests.ps1` 在 Windows PowerShell 5 下因无BOM的中文被误解而无法执行的问题；补做 `effectHedian` 2x/3x 后才通过全量几何门禁。
 
 ### 接下来
 
