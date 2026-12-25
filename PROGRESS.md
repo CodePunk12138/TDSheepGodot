@@ -57,6 +57,7 @@
 ### FX3 · 施法打断与最终规则收口
 
 - **SILENCE／INTIMIDATE现在会立即打断施法中狼**：原版`BaseUnit.addStatus()`对Monster获得这两种状态会`breakCast()`。项目原先只有眩晕会打断，沉默/威吓只阻止下一次触发，正在读条的技能仍会放完。现`HitResolver`通用状态分支对目标有`interrupt_cast`时调用，覆盖塔命中的沉默/威吓；诅咒到期范围沉默`_apply_cuss_silence`也逐个打断。新增`cast_interrupt_status_check` 6 PASS。此前的传送免伤/门禁、`eventSkill _canCast`与warmup冷却区分、`resHeight>0`离地整段跳过均已按原版保留并有回归。
+- **延时爆炸陷阱引信改回原版黄色外光**：原版`Trap.attack()`在delay>0首次等待时给resourceObj挂`getGradientGlowFilter(YELLOW)`，真正到期走expend清filter再播attack。项目此前用warm modulate把整张贴图乘黄近似。现新增`delay_glow.gdshader`只叠25tap黄光不改本体色，pending挂GPU材质，爆炸/耗尽/返还/复位均清除；`trap_fx_check`相关断言更新并全部通过，陷阱、机关与架构回归通过。
 
 ### 稳定性
 
