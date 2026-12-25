@@ -77,6 +77,8 @@
 
 - **全量收口**：最后补接wolfComing/lightning/win后从头运行完整关键回归：**162通过／0失败／共162**，日志无ERROR行。提供的25音效+fight001音乐均已接线；仍缺六个原始音效源与其他音乐，逐事件音量/时机未完整实听验收，个别专项立即退出偶发AudioServer资源提示。
 
+- **音频开关语义校正**：发现配置层只做总线静音，会把关闭前正在播放的一次性音效在重开后从半截续响，与原版`stopAllSound`不符；音乐重开原版按`currTime`续播，不是从头。现关音效stop全部池内SFX、重开不恢复旧一次性音；关音乐保存get_playback_position并stop，重开seek原位置继续；新play_music/stop_music清恢复点。`audio_config_check`扩至17 PASS（新增在途SFX全部stop、非零进度保存与恢复断言；headless Dummy实测.012s>0），battle_entry、auto_wave、架构回归通过。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
