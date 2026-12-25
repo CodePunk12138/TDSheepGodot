@@ -72,7 +72,8 @@
 
 - **继续接音频外围事件**：建造成功开工播`build`，施工/升级倒计时完成及经验升级播`buildUp`；塔宝石镶嵌/取回播`gem`；战内金币spend/earn/refund播`gold`；进入战斗自动循环`fight001`，离场停止且受音乐开关控制。相关音效、塔、陷阱、普通死亡、战斗入场、建筑表现、升级脚手架、金币显示、宝石、工人、架构回归功能PASS。部分立即quit测试仍有AudioServer资源告警；`reward`、`countDown`和缺失六个音源/其他曲目未完成。
 
-- **补接奖励与自动倒计时两类事件音**：`RewardPopup.show_rewards`与`LevelUpRewardPopup.show_rewards`打开即按原版PanelAwardFun播`reward`；自动刷波在剩余整秒变化时按原版自动倒计时Timer播`countDown`（25逻辑步/秒去重，每阶段重置）。`auto_button_check`、`auto_wave_check`、`level_up_reward_check`、`reward_applier_check`、`audio_config_check`功能PASS。此前并发跑专项导致`clear_reward_check`读到另一进程改动的共享钱包/宝石数假失败，单独重跑PASS；功能断言失败不当作通过。全量关键清单从头执行为**162通过／0失败／共162**。仍待清理部分测试立即退出时AudioServer资源占用提示；仍有已提供但未接线的wolfComing、lightning及非Boss胜利win分支；原版音源层面的缺失仍是burn/cold/crit/poison/beatBack/teleport与fight001以外曲目。
+- **补接奖励与自动倒计时两类事件音**：`RewardPopup.show_rewards`与`LevelUpRewardPopup.show_rewards`打开即按原版PanelAwardFun播`reward`；自动刷波在剩余整秒变化时按原版自动倒计时Timer播`countDown`（25逻辑步/秒去重，每阶段重置）。`auto_button_check`、`auto_wave_check`、`level_up_reward_check`、`reward_applier_check`、`audio_config_check`功能PASS。此前并发跑专项导致`clear_reward_check`读到另一进程改动的共享钱包/宝石数假失败，单独重跑PASS；功能断言失败不当作通过。全量关键清单从头执行为**162通过／0失败／共162**。仍待清理部分测试立即退出时AudioServer资源占用提示；随后补齐wolfComing（实际波次启动）、lightning（即时闪电，孤立目标0.5音量）与非Boss胜利win（Boss仍passMap）；为此给BattleResultPort补只读is_boss_phase。至此已提供25个音效+fight001音乐都有业务接线，原版音源层面的缺失仍是burn/cold/crit/poison/beatBack/teleport与fight001以外曲目。auto_wave、boss_invasion、clear_reward（修复中间一次缺port方法的失败后重跑PASS）、tower_skill_combat、architecture通过。
+
 
 ### 稳定性
 
