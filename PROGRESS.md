@@ -59,6 +59,7 @@
 - **SILENCE／INTIMIDATE现在会立即打断施法中狼**：原版`BaseUnit.addStatus()`对Monster获得这两种状态会`breakCast()`。项目原先只有眩晕会打断，沉默/威吓只阻止下一次触发，正在读条的技能仍会放完。现`HitResolver`通用状态分支对目标有`interrupt_cast`时调用，覆盖塔命中的沉默/威吓；诅咒到期范围沉默`_apply_cuss_silence`也逐个打断。新增`cast_interrupt_status_check` 6 PASS。此前的传送免伤/门禁、`eventSkill _canCast`与warmup冷却区分、`resHeight>0`离地整段跳过均已按原版保留并有回归。
 - **延时爆炸陷阱引信改回原版黄色外光**：原版`Trap.attack()`在delay>0首次等待时给resourceObj挂`getGradientGlowFilter(YELLOW)`，真正到期走expend清filter再播attack。项目此前用warm modulate把整张贴图乘黄近似。现新增`delay_glow.gdshader`只叠25tap黄光不改本体色，pending挂GPU材质，爆炸/耗尽/返还/复位均清除；`trap_fx_check`相关断言更新并全部通过，陷阱、机关与架构回归通过。
 - **stopToDead死亡灰化改为原版系数并只染狼身**：原版grayFilter为`.3086R+.6094G+.082B`，作用于resMonster；项目旧实现给整个Enemy挂`.299/.587/.114`灰度material，会把HP条、状态标记和阴影一起变灰。现删除整节点material，复用GPU狼身层新增mode3，dead_gray优先于DARK>CAST，alpha不变且无外光。真实窗口探针蓝紫狼变纯灰、shader无错；`dark_filter_check`扩至12 PASS，death_delay、burst_death、cast/invisibility/architecture回归通过。
+- **普通击杀补回原版延迟淡出**：原版普通死亡（无复活/转生/自爆）在die动画后并不马上消失，而是自死亡起`DEAD_TIME_DELAY=1s`后用`DEAD_TIME=.5s`把resourceObj.alpha淡到0再clear，且不灰化。项目原先die播完即queue_free。现`_finish_normal_death`在die Tween后补足到1秒的剩余延迟，再0.5秒线性把appear_alpha降到0释放；即时退出战斗/掉落奖励结算不变。新增`normal_death_fade_check` 6 PASS（NORMAL无灰、alpha初始1、1秒后仍有效、淡出中段实测.807、无整节点material、0.5秒后释放）；death_delay/burst_death等回归通过。
 
 ### 稳定性
 
