@@ -35,7 +35,7 @@
 - 删除 `HUD/BuildBar/Content/BarHint` 整棵旧标题/提示及着色逻辑，保留仍在承载动态建造卡的 `BarScroll/Entries`。
 - `HUD/DebugButton` 保留；`HUD/UpgradePanel` 仍作为新塔面板宿主。主场景更早的旧 CanvasLayer 已不存在。
 - 新增 `hud_legacy_cleanup_check` PASS：目标节点均不存在，DebugButton、BuildBar Entries 与底部菜单正常；HUD 皮肤、图标气泡、Morph、战斗交互等回归通过。
-- **右侧视角回正开关恢复可用**：原版`UI_btn_scaleMax`过去在项目中与音乐/音效一起被当作无功能占位并压暗。项目已有完整`BattleCamera`缩放/取景/回正，现给右侧`Switch_zoom`恢复按钮可点与原亮度，新增`reset_camera_requested`经HUD→BattleUiPort→BattleRuntime→BattleCamera.reset；点击后缩放与平移都回到当前关卡默认取景。`hud_zoom_button_check`8 PASS；音乐/音效因本地无音频源仍明确占位。
+- **复核纠正：不把战场镜头回正冒充原版舞台缩放开关**。曾临时把右侧`Switch_zoom`接到已有`BattleCamera.reset()`；进一步对照`SystemPanelFun.onChangeStage→MainStage.autoZoom`确认原版右侧`scaleMax/scaleMin`是整舞台自动缩放切换，并在切换后换图标，不是战斗镜头回正。该临时接线、信号和测试已全部撤回；右侧scale/min开关仍应等原版舞台切换完整实现，现有左下/F镜头回正本来可用，不受影响。
 
 ### FX1 · 技能特效：先补调用，再对原版语义
 
@@ -57,7 +57,7 @@
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
 - 新测试已加入关键回归清单；全工程 headless 解析 0 错误。
-- 收尾时从头运行完整关键回归清单：**156 通过／0 失败／共 156**。期间修复了 `run_key_tests.ps1` 在 Windows PowerShell 5 下因无BOM的中文被误解而无法执行的问题；补做 `effectHedian` 2x/3x 后才通过全量几何门禁。后续补回右侧视角回正开关并加入`hud_zoom_button_check`，最新完整清单为 **157 通过／0 失败／共 157**。
+- 收尾时从头运行完整关键回归清单：**156 通过／0 失败／共 156**。期间修复了 `run_key_tests.ps1` 在 Windows PowerShell 5 下因无BOM的中文被误解而无法执行的问题；补做 `effectHedian` 2x/3x 后才通过全量几何门禁。撤回误接的右侧scale按钮后清单回到156项，需再次验证。
 
 ### 接下来
 
