@@ -75,6 +75,8 @@
 - **补接奖励与自动倒计时两类事件音**：`RewardPopup.show_rewards`与`LevelUpRewardPopup.show_rewards`打开即按原版PanelAwardFun播`reward`；自动刷波在剩余整秒变化时按原版自动倒计时Timer播`countDown`（25逻辑步/秒去重，每阶段重置）。`auto_button_check`、`auto_wave_check`、`level_up_reward_check`、`reward_applier_check`、`audio_config_check`功能PASS。此前并发跑专项导致`clear_reward_check`读到另一进程改动的共享钱包/宝石数假失败，单独重跑PASS；功能断言失败不当作通过。全量关键清单从头执行为**162通过／0失败／共162**。仍待清理部分测试立即退出时AudioServer资源占用提示；随后补齐wolfComing（实际波次启动）、lightning（即时闪电，孤立目标0.5音量）与非Boss胜利win（Boss仍passMap）；为此给BattleResultPort补只读is_boss_phase。至此已提供25个音效+fight001音乐都有业务接线，原版音源层面的缺失仍是burn/cold/crit/poison/beatBack/teleport与fight001以外曲目。auto_wave、boss_invasion、clear_reward（修复中间一次缺port方法的失败后重跑PASS）、tower_skill_combat、architecture通过。
 
 
+- **全量收口**：最后补接wolfComing/lightning/win后从头运行完整关键回归：**162通过／0失败／共162**，日志无ERROR行。提供的25音效+fight001音乐均已接线；仍缺六个原始音效源与其他音乐，逐事件音量/时机未完整实听验收，个别专项立即退出偶发AudioServer资源提示。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
