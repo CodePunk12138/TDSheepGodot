@@ -2,6 +2,66 @@
 
 项目整体方向见 [项目计划](PROJECT_PLAN.md)。
 
+## 2026-12-25
+
+今天主要做原版战斗表现与旧 UI 的收尾对账：补齐几项玩法/动画规则，清理 HUD 旧节点，并把技能、隐身和塔状态的颜色处理从项目自拟近似改回原版语义；能用引擎着色的部分已迁到 GPU。
+
+### C1 · 战斗状态与规则补齐
+
+- **击退按真实方向与距离落地**：按弹道/陷阱方向向量推进，0.2 秒分 5 步处理；不改变狼的路径索引。非法落点按 D→D/2→D/4 降距，全失败只保留 0.2 秒眩晕。`knockback_vector_check` 8 PASS。
+- **减速、中毒、护盾、减防恢复多档并存**：按原版数组，同类取最高档，各档独立倒计时，不同状态互不覆盖。`defense_tiers_check` 15 PASS。
+- **Boss 波血量折扣只给初始成员**：只有 Boss 波初始名册中的 Boss 吃原有 0.8 折扣；后续召唤、变身、复生的单位保持 1.0。补专项断言覆盖这条边界。
+- 任务自动奖励沿用既有实现并复核，文档里的过期“未接自动领奖”记录已删除。
+
+### R1 · 显示深度、升级脚手架与战斗表现
+
+- **狼不再用 Godot 内置 YSort，改回原版显示深度**：新增统一显示深度排序，公式为 `subY × 10000 + subX × 0.0001 + height` 加稳定尾项，只调整绘制顺序，不改变模拟坐标；战斗单位位于世界 z0，前景 z80、Overlay z81 的层级保持不变。`world_display_depth_check` PASS。
+- **升级脚手架接回原版完整动画**：使用 26 帧 `upgrade_tower` 素材，施工阶段 24fps 升架到第 13 帧定格；完工从第 14 帧收架到第 26 帧，另有原版白闪。修正注册点偏移，使脚手架可见底边对齐塔脚。`upgrade_scaffold_check` 17 PASS。
+- **金币／经验数字更贴近原版**：入账延迟 1.7 秒提交顶部显示，并用正弦亮度脉冲；支出立即更新。经验飘字与经验条继续使用原版金色数字精灵和浅绿染色。`gold_delta_style_check` 25 PASS。
+- **陷阱贴图与动画统一**：地雷等陷阱使用原版 `item_trap_r2` 帧，背包／鼠标预览用 `icon` 帧，落地播 `prepare→ready`，触发播 `attack`，耗尽后进入 `draff`；按原版 `pivot_1x` 定位，世界放置 scale=1。`trap_fx_check` 通过。
+- **五种机关换回原版贴图**：不再绘制调试圆/方块/进度条；火山、反应炉、核电厂爆发表现分别接原版帧动画，并给核电厂补上 `effectHedian` 帧资源与原版注册点。`mechanism_art_check` 13 PASS。
+- **地图道具贴图全部绑定**：13 张原版障碍/可移除物贴图 `zhangai_*` 已接入地图道具资源，`map_props_texture_check` 13/13 PASS。
+
+### I1 · 物品与存档边界
+
+- `texp` 塔经验书接入每日 10 本上限，使用 `DailyService` 每日计数，跨本地日期清零并随档案快照恢复；第 11 本零副作用。`texp_daily_limit_check` 5 PASS。
+- 背包普通堆叠恢复与加物品都按 `ItemData.max_stack` 截断（默认上限 9999），不会加出超堆叠或恢复出超上限快照。`item_stack_cap_check` PASS。
+- 经济模块移除已废弃的 lives 字段、信号、扣命方法和旧场景里内嵌的对应 UI；现行进度制流程不变。
+
+### U1 · 旧 HUD 清理收口
+
+- 删除 `GameHUD/HUD/TopRight` 整棵旧显示树：`WaveRow`、`WaveLabel`、旧 `WaveButton`、`HintLabel`、`EnemyLabel`、`GemStockLabel`、`EnemyLegendLabel` 都不再创建。
+- 删除运行时由 `HudSkin` 生成的 `ArtLayer/WaveButton`，同时清掉 `_wave`、`wave_pressed`、`wave_anchor`、`wave_pos` 等旧引用；保留键盘和其他既有开波入口。
+- 删除 `HUD/BuildBar/Content/BarHint` 整棵旧标题/提示及着色逻辑，保留仍在承载动态建造卡的 `BarScroll/Entries`。
+- `HUD/DebugButton` 保留；`HUD/UpgradePanel` 仍作为新塔面板宿主。主场景更早的旧 CanvasLayer 已不存在。
+- 新增 `hud_legacy_cleanup_check` PASS：目标节点均不存在，DebugButton、BuildBar Entries 与底部菜单正常；HUD 皮肤、图标气泡、Morph、战斗交互等回归通过。
+
+### FX1 · 技能特效：先补调用，再对原版语义
+
+- 静态审计 57 个原版攻击特效入口，确认业务代码与 JSON 写出的 effect/status/sign id 都有烘焙资源，无资源 id 断链。
+- **补齐 Boss 出场特效 `effectBoss`**：原版在 Boss／随机 Boss 的 `aliveStep == 25`、非镜像时，于朝向前方 `lastSpeed × 18`、`focusHeight` 高度播放一次。现接入 Boss 与随机 Boss，普通怪和镜像不播，同单位只播一次。`boss_arrival_fx_check` 9 PASS。
+- 修正 `effectHedian` 的 pivot 漏项：重新运行原版 pivot 提取，注册表从 56 更新为 57 项，`wolf_skill_fx_check` 恢复通过。
+- 逐项对照镜像、乌云、治疗、闪烁、嘲讽、召唤、诅咒、复活、链接等调用点，确认多目标各播一次／施法开始与完成时机等；`effectCrit` 由独立暴击动画通道使用，不属于缺失。
+- 剩余未定项：`teleport`、`effectSneerOne` 及编号 `effect201..204`／`220..223` 尚未从原版调用点确认归属；不把“有资源”直接当必须播放。
+
+### FX2 · GPU 颜色处理：施法、隐身、塔状态
+
+- **施法狼身恢复原版暖灰白＋黄色外光**：原版 `STATUS_CAST` 用 `dawnFilter`（`R'=G'=B'=R+G+0.8B`）加 `filterGlowYellow`，不是普通置灰。项目新加独立 GPU 绘制层和 `enemy_cast.gdshader`，用 25 个邻域采样近似黄色外光，只处理狼身，不把血条、状态标记和阴影染灰。修复了 shader 把 fragment `COLOR`（已乘贴图）误当纯 tint、再次乘回原色导致看不见的问题，真实窗口渲染已确认灰身＋黄光生效。
+- **隐身恢复原版1秒淡出到0.1并淡回**：原版 `HideSkill.HIDE_ALPHA=0.1`、`HIDE_TIME=1s`，对 `resourceObj.alpha` 做线性 Tween。项目旧实现是 `self_modulate alpha=0.35` 瞬间变化，还连 HP 条／状态标记一起透明。现改独立 `invisible_alpha` 通道，1 秒按当前值线性到目标，自然到期和提前清除都淡回；只乘狼身与腾空气球。实际窗口截图见 `alpha=0.1` 只剩淡影、HP 条保持原亮度。`invisible_fade_check` 12 PASS。
+- **塔状态滤镜迁 GPU并修正 SILENCE**：原版塔 `CLOUD→weakGrayFilter+darkGlow`、`COLD/COLD_SLOWF→blueFilter`、`SPEED_UP→purpleFilter`；`SILENCE`不在 autoFilter，只停火和显示状态图标。删除旧 `TowerView` 的 `get_image/get_pixel/set_pixel/ImageTexture` 逐像素滤镜和纹理缓存，改 `tower_status.gdshader` 的单塔 ShaderMaterial，只染主塔身，不染等级字、描边、施工架、完工白闪。实际截图对照 normal／cloud／silence／cold／speed：silence 塔区与 normal 像素差为 0，其余灰／蓝／紫生效。`tower_status_filter_check` 13 PASS。
+
+### 稳定性
+
+- 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
+- 新测试已加入关键回归清单；全工程 headless 解析 0 错误。
+- 本轮直接运行的回归通过：`hud_legacy_cleanup_check`、`hud_skin_check`、`icon_bubble_check`、`morph_check`、`build_cards_layout_check`、`battle_interaction_check`、`battle_entry_check`、`knockback_vector_check`、`defense_tiers_check`、`upgrade_scaffold_check`、`gold_delta_style_check`、`trap_fx_check`、`mechanism_art_check`、`map_props_texture_check`、`texp_daily_limit_check`、`item_stack_cap_check`、`effectBoss`／`cast_filter_check`／`invisible_fade_check`／`tower_status_filter_check`、`wolf_skill_fx_check`、`tower_effect_check`、`cloud_target_check`、`build_presentation_check`、`generated_unit_appearance_check`、`hidden_immunity_check`、`wolf_skill_check`、`boss_invasion_check`、`architecture_check`。本次没有宣称重跑完整关键清单全部条目。
+
+### 接下来
+
+- 继续逐技能验证剩余原版特效语义，优先确认 `teleport`、单体嘲讽与未知编号效果的真实调用。
+- 继续对会影响游玩的原版战斗/界面差异做专项核对；补足可视化实机截图验收。
+- 仍暂缓：音频（本地导出无音频源）、新手引导、本地化、设置界面、金币买经验、签到入口/奖励表、挑战关、狼群养成/编队、`drws`调任文书、`rmbbt`入梦棒棒糖；防线PvP、暂停、完整回放校验、Tower.power仍在范围外。
+
 ## 2026-12-24
 
 今天没有新增玩法，主要把战斗表现最后几处细节逐项对回原版，并做了一轮从实机截图、原版源码到素材帧的 UI 审查整改。
