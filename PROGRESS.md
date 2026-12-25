@@ -52,6 +52,7 @@
 - **施法狼身恢复原版暖灰白＋黄色外光**：原版 `STATUS_CAST` 用 `dawnFilter`（`R'=G'=B'=R+G+0.8B`）加 `filterGlowYellow`，不是普通置灰。项目新加独立 GPU 绘制层和 `enemy_cast.gdshader`，用 25 个邻域采样近似黄色外光，只处理狼身，不把血条、状态标记和阴影染灰。修复了 shader 把 fragment `COLOR`（已乘贴图）误当纯 tint、再次乘回原色导致看不见的问题，真实窗口渲染已确认灰身＋黄光生效。
 - **隐身恢复原版1秒淡出到0.1并淡回**：原版 `HideSkill.HIDE_ALPHA=0.1`、`HIDE_TIME=1s`，对 `resourceObj.alpha` 做线性 Tween。项目旧实现是 `self_modulate alpha=0.35` 瞬间变化，还连 HP 条／状态标记一起透明。现改独立 `invisible_alpha` 通道，1 秒按当前值线性到目标，自然到期和提前清除都淡回；只乘狼身与腾空气球。实际窗口截图见 `alpha=0.1` 只剩淡影、HP 条保持原亮度。`invisible_fade_check` 12 PASS。
 - **塔状态滤镜迁 GPU并修正 SILENCE**：原版塔 `CLOUD→weakGrayFilter+darkGlow`、`COLD/COLD_SLOWF→blueFilter`、`SPEED_UP→purpleFilter`；`SILENCE`不在 autoFilter，只停火和显示状态图标。删除旧 `TowerView` 的 `get_image/get_pixel/set_pixel/ImageTexture` 逐像素滤镜和纹理缓存，改 `tower_status.gdshader` 的单塔 ShaderMaterial，只染主塔身，不染等级字、描边、施工架、完工白闪。实际截图对照 normal／cloud／silence／cold／speed：silence 塔区与 normal 像素差为 0，其余灰／蓝／紫生效。`tower_status_filter_check` 13 PASS。
+- **补回炸弹陷阱／火山的DARK两秒黑化**：原版`Trap.attackEffect KIND_BLAST`在爆炸伤害前给命中狼挂`STATUS_DARK,2`；`Barrier`火山也对范围内狼先挂DARK再结算灼烧。此前项目只结算伤害没有该视觉状态。现炸弹bomb路径与火山机制均先挂2秒dark，反应炉/核电厂不误加；复用独立GPU狼身层增加`effect_mode=2`，按原版`darkFilter`三通道暗化加`darkGlow`黑色轮廓，优先级DARK>CAST，保留受击flash/alpha且不染HP条。真实窗口GL截图确认蓝紫狼变暗棕黑轮廓；`dark_filter_check` 9 PASS，cast滤镜、陷阱、陷阱FX、机关美术、架构回归通过。
 
 ### 稳定性
 
