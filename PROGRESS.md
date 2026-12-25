@@ -70,6 +70,8 @@
 - `audio_config_check`15 PASS：26源有效、6缺源安全、两总线、25音效实际池播放、fight001循环播放、静音恢复与HUD开关状态。完整关键清单加入后从头重跑：**162通过／0失败／共162**。
 - 已接首批原版事件音效：Tower.fire按魔法塔→`magicFire`、重炮fallAcc→`bigFire`、其余→`smallFire`，范围光攻→`allAttack`；Bullet命中按魔法/重炮/普通→`magicHit/bigHit/smallHit`（light不误播），MISS→`miss`；Trap爆炸→`blast`、尖刺/击退→`stab`、夹具→`clamp`、减速→`slow`；Enemy死亡→`wolfDie`、漏羊→`sheep`、胜利→`passMap`、失败→`fail`。已加AudioManager退出停播释引用。专项音效/HUD/塔、弹道、陷阱、死亡回归功能PASS；部分测试立即quit时仍有AudioServer资源退出提示待清理，不能称全量零告警。外围建造/升级/宝石/金币/奖励/倒计时与自动音乐切换仍未接线。
 
+- **继续接音频外围事件**：建造成功开工播`build`，施工/升级倒计时完成及经验升级播`buildUp`；塔宝石镶嵌/取回播`gem`；战内金币spend/earn/refund播`gold`；进入战斗自动循环`fight001`，离场停止且受音乐开关控制。相关音效、塔、陷阱、普通死亡、战斗入场、建筑表现、升级脚手架、金币显示、宝石、工人、架构回归功能PASS。部分立即quit测试仍有AudioServer资源告警；`reward`、`countDown`和缺失六个音源/其他曲目未完成。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
