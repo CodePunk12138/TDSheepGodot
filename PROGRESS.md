@@ -67,7 +67,7 @@
 - 新增`data/audio_config.json`注册每个ID的文件、类型、bus、循环、音量，并单列missing原因。
 - 新增`AudioManager` autoload：启动读取配置、校验每个AudioStream真实存在且时长>0、自动创建`SFX`/`Music`总线、共享16路音效池、`fight001`循环MusicPlayer；`play_sound`对缺源ID返回null并记录`last_missing_id`。
 - 原版右侧音效/音乐按钮不再禁用压暗：按AudioManager状态切原版`UI_btn_audio(_close)`/`UI_btn_music(_close)`图标；点击后总线静音/解除，音乐关闭时停播、重开恢复当前曲目，设置保存到`user://audio_settings.json`（默认开，对应原版ShareSave默认sound/music=true）。
-- `audio_config_check`15 PASS：26源有效、6缺源安全、两总线、25音效实际池播放、fight001循环播放、静音恢复与HUD开关状态。完整关键清单加入后为162项；本轮至少运行该专项和HUD相关回归。
+- `audio_config_check`15 PASS：26源有效、6缺源安全、两总线、25音效实际池播放、fight001循环播放、静音恢复与HUD开关状态。完整关键清单加入后从头重跑：**162通过／0失败／共162**。
 - 下一步：把战斗事件逐项接到AudioManager（攻击/命中/爆炸/建造/金币/胜负等），并继续向用户索取缺失六个音效与其他音乐。
 
 ### 稳定性
