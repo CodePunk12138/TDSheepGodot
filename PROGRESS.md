@@ -79,6 +79,8 @@
 
 - **音频开关语义校正**：发现配置层只做总线静音，会把关闭前正在播放的一次性音效在重开后从半截续响，与原版`stopAllSound`不符；音乐重开原版按`currTime`续播，不是从头。现关音效stop全部池内SFX、重开不恢复旧一次性音；关音乐保存get_playback_position并stop，重开seek原位置继续；新play_music/stop_music清恢复点。`audio_config_check`扩至17 PASS（新增在途SFX全部stop、非零进度保存与恢复断言；headless Dummy实测.012s>0），battle_entry、auto_wave、架构回归通过。
 
+- **音效恢复断言稳定性修正与全量收口**：开关语义修改后首次全量出现161通过/1失败，唯一失败为audio_config_check重开音乐位置断言：seek后立即读取，在负载下Dummy音频线程尚未混音仍读到0。实现未改，测试等待0.08s混音更新并按headless小步进容差断言；单独连跑3次均17 PASS，再从头全量：**162通过／0失败／共162，日志无ERROR行**。原版全量.playSound显式参数审计只见lightning两处(塔/陷阱)带音量0.5；项目塔即时闪电已按孤立目标0.5，当前项目traps.json无原版闪电陷阱KIND_LIGHTNING数据，未凭空加陷阱种。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
