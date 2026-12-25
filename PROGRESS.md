@@ -61,6 +61,15 @@
 - **stopToDead死亡灰化改为原版系数并只染狼身**：原版grayFilter为`.3086R+.6094G+.082B`，作用于resMonster；项目旧实现给整个Enemy挂`.299/.587/.114`灰度material，会把HP条、状态标记和阴影一起变灰。现删除整节点material，复用GPU狼身层新增mode3，dead_gray优先于DARK>CAST，alpha不变且无外光。真实窗口探针蓝紫狼变纯灰、shader无错；`dark_filter_check`扩至12 PASS，death_delay、burst_death、cast/invisibility/architecture回归通过。
 - **普通击杀补回原版延迟淡出**：原版普通死亡（无复活/转生/自爆）不灰化，die动画与延迟淡出是两条并行Tween：自死亡起`DEAD_TIME_DELAY=1s`后用`DEAD_TIME=.5s`把resourceObj.alpha淡到0再clear，淡出不等待die时长。项目原先die播完即queue_free；初版补法错误串行等待die完再补delay，现改为独立fade Tween固定从死亡起1秒开始、1.5秒释放，若die更长可重叠淡出。即时退出战斗/掉落奖励结算不变。`normal_death_fade_check` 6 PASS（NORMAL无灰、alpha初始1、1秒后仍有效、淡出中段实测.814、无整节点material、满1.5秒释放）；death_delay/burst_death等回归通过。
 
+### A1 · 音频配置流程接入首批原始音源
+
+- 新提供`gameSound`目录26个MP3已复制到`assets/audio/game_sound`并由Godot导入。核对原版`SoundManager`/`GlobalString`后分类：25个是`SOUND_*`音效，`fight001`是`MUSIC_FIGHT_001`循环音乐；`burn/cold/crit/poison/beatBack/teleport`六个ID在本批确实缺源，没有伪造。
+- 新增`data/audio_config.json`注册每个ID的文件、类型、bus、循环、音量，并单列missing原因。
+- 新增`AudioManager` autoload：启动读取配置、校验每个AudioStream真实存在且时长>0、自动创建`SFX`/`Music`总线、共享16路音效池、`fight001`循环MusicPlayer；`play_sound`对缺源ID返回null并记录`last_missing_id`。
+- 原版右侧音效/音乐按钮不再禁用压暗：按AudioManager状态切原版`UI_btn_audio(_close)`/`UI_btn_music(_close)`图标；点击后总线静音/解除，音乐关闭时停播、重开恢复当前曲目，设置保存到`user://audio_settings.json`（默认开，对应原版ShareSave默认sound/music=true）。
+- `audio_config_check`15 PASS：26源有效、6缺源安全、两总线、25音效实际池播放、fight001循环播放、静音恢复与HUD开关状态。完整关键清单加入后为162项；本轮至少运行该专项和HUD相关回归。
+- 下一步：把战斗事件逐项接到AudioManager（攻击/命中/爆炸/建造/金币/胜负等），并继续向用户索取缺失六个音效与其他音乐。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
