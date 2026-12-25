@@ -57,7 +57,7 @@
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
 - 新测试已加入关键回归清单；全工程 headless 解析 0 错误。
-- 收尾时从头运行完整关键回归清单：**156 通过／0 失败／共 156**。期间修复了 `run_key_tests.ps1` 在 Windows PowerShell 5 下因无BOM的中文被误解而无法执行的问题；补做 `effectHedian` 2x/3x 后才通过全量几何门禁。撤回误接的右侧scale按钮后已重新从头跑完156项，仍全部通过。
+- 收尾时从头运行完整关键回归清单：**156 通过／0 失败／共 156**。期间修复了 `run_key_tests.ps1` 在 Windows PowerShell 5 下因无BOM的中文被误解而无法执行的问题；补做 `effectHedian` 2x/3x 后才通过全量几何门禁。撤回误接的右侧scale按钮后已重新从头跑完156项，仍全部通过；随后新增`enemy_can_cast_gate_check`并再次从头跑完整清单，最新为 **157 通过／0 失败／共 157**。
 
 ### 接下来
 
