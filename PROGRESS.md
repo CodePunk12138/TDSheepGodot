@@ -54,6 +54,10 @@
 - **塔状态滤镜迁 GPU并修正 SILENCE**：原版塔 `CLOUD→weakGrayFilter+darkGlow`、`COLD/COLD_SLOWF→blueFilter`、`SPEED_UP→purpleFilter`；`SILENCE`不在 autoFilter，只停火和显示状态图标。删除旧 `TowerView` 的 `get_image/get_pixel/set_pixel/ImageTexture` 逐像素滤镜和纹理缓存，改 `tower_status.gdshader` 的单塔 ShaderMaterial，只染主塔身，不染等级字、描边、施工架、完工白闪。实际截图对照 normal／cloud／silence／cold／speed：silence 塔区与 normal 像素差为 0，其余灰／蓝／紫生效。`tower_status_filter_check` 13 PASS。
 - **补回炸弹陷阱／火山的DARK两秒黑化，并校正机关BurnCold、蓝染与范围缩放**：原版`Trap.attackEffect KIND_BLAST`在爆炸伤害前给命中狼挂`STATUS_DARK,2`；`Barrier`火山也对范围内狼先挂DARK再叠燃烧。此前项目只做直伤、没有该视觉状态。现炸弹bomb路径与火山机制均先挂2秒dark，反应炉/核电厂不误加；复用独立GPU狼身层增加`effect_mode=2`，按原版`darkFilter`三通道暗化加`darkGlow`黑色轮廓，优先级DARK>CAST，保留受击flash/alpha且不染HP条。真实窗口GL截图确认蓝紫狼变暗棕黑轮廓。继续对照原版发现火山不是直接扣血，而是把`min(hpMax×比例,上限)^2`写入BurnCold正值，由既有每秒√value跳伤/减半结算；现已改`apply_burn_cold(dmg²)`，实测小火山写入216.1且触发当拍不直伤。反应炉补上对狼`BurnColdStatus(-v2)`与`lastSpeed=0`，保留SLOW(v0时长/v1减速)、原v3直伤和塔COLD；核电厂不误加。又补原版反应炉/核电厂爆发BaseEffect的`blue2Filter`：R'=.1R+.2G+.1B+100/255、G'=B'=.5G+.5B+100/255，新GPU shader只挂该次AnimatedSprite实例，反应炉/核电厂1、2蓝染，火山保持原色；真实窗口两实例shader编译且显示。原版爆发缩放`_range/1000`也已补：火山/反应炉2000→2.00倍、核电厂2500→2.50倍，旧项目固定1.0把大范围爆发画小。原版本体`BaseBuilding.attackTween`也补：触发先0.1秒压到(.95,1.15)，再0.1秒回弹(1.05,1.05)，项目按Tower既有约定再0.08秒回1.0避免连续爆发累计变大；只影响本体绘制不改占位/范围。顺手修正播放器`effectHedian`只登记1x导致运行永远选低清的问题，现1x/2x/3x均登记。`dark_filter_check` 10 PASS、`mechanism_burst_tint_check` 14 PASS，mechanism_check、机关美术、BurnCold伤害、陷阱FX、cast滤镜、几何与架构回归通过。
 
+### FX3 · 施法打断与最终规则收口
+
+- **SILENCE／INTIMIDATE现在会立即打断施法中狼**：原版`BaseUnit.addStatus()`对Monster获得这两种状态会`breakCast()`。项目原先只有眩晕会打断，沉默/威吓只阻止下一次触发，正在读条的技能仍会放完。现`HitResolver`通用状态分支对目标有`interrupt_cast`时调用，覆盖塔命中的沉默/威吓；诅咒到期范围沉默`_apply_cuss_silence`也逐个打断。新增`cast_interrupt_status_check` 6 PASS。此前的传送免伤/门禁、`eventSkill _canCast`与warmup冷却区分、`resHeight>0`离地整段跳过均已按原版保留并有回归。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
