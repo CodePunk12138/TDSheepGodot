@@ -68,7 +68,7 @@
 - 新增`AudioManager` autoload：启动读取配置、校验每个AudioStream真实存在且时长>0、自动创建`SFX`/`Music`总线、共享16路音效池、`fight001`循环MusicPlayer；`play_sound`对缺源ID返回null并记录`last_missing_id`。
 - 原版右侧音效/音乐按钮不再禁用压暗：按AudioManager状态切原版`UI_btn_audio(_close)`/`UI_btn_music(_close)`图标；点击后总线静音/解除，音乐关闭时停播、重开恢复当前曲目，设置保存到`user://audio_settings.json`（默认开，对应原版ShareSave默认sound/music=true）。
 - `audio_config_check`15 PASS：26源有效、6缺源安全、两总线、25音效实际池播放、fight001循环播放、静音恢复与HUD开关状态。完整关键清单加入后从头重跑：**162通过／0失败／共162**。
-- 下一步：把战斗事件逐项接到AudioManager（攻击/命中/爆炸/建造/金币/胜负等），并继续向用户索取缺失六个音效与其他音乐。
+- 已接首批原版事件音效：Tower.fire按魔法塔→`magicFire`、重炮fallAcc→`bigFire`、其余→`smallFire`，范围光攻→`allAttack`；Bullet命中按魔法/重炮/普通→`magicHit/bigHit/smallHit`（light不误播），MISS→`miss`；Trap爆炸→`blast`、尖刺/击退→`stab`、夹具→`clamp`、减速→`slow`；Enemy死亡→`wolfDie`、漏羊→`sheep`、胜利→`passMap`、失败→`fail`。已加AudioManager退出停播释引用。专项音效/HUD/塔、弹道、陷阱、死亡回归功能PASS；部分测试立即quit时仍有AudioServer资源退出提示待清理，不能称全量零告警。外围建造/升级/宝石/金币/奖励/倒计时与自动音乐切换仍未接线。
 
 ### 稳定性
 
