@@ -167,6 +167,8 @@
 
 - **噩梦面板可开始本地局，并妥善清理无箱结束局**：无当前局显示“开始本地噩梦（m2A）”→NightmareService.enter_with_inventory（首周期免费不扣票，创建后flush），更新10点/4000币/免费已用并标注战斗未接；无未开箱的结束局显示“确认结束本局（无宝箱）”→acknowledge_empty_finish仅ended且box bundle空才清局，有箱仍只给宝箱结算。扩展nightmare_status_ui_check真实UI开始/确认结束均通过，测试恢复service+inventory并flush。service/architecture亦PASS。
 
+- **付费噩梦入口真实库存行为测试通过**：nightmare_service_check暂存原背包并临时+1 rmbbt，free=false且无active经enter_with_inventory真实扣1并创建m2A局；置0时扣票失败返回null且不建白嫖局。测试末尾restore_items(original)+flush，不消耗用户真实库存。service PASS。入口开始与真实库存扣票现均有回归。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
