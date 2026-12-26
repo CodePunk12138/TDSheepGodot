@@ -179,6 +179,8 @@
 
 - **噩梦结算结果可显式回写真实Tower等级经验**：Recorder.write_towers_back/Service.write_towers_back_from_recorder按同x_y且同bid写lev/exp。夹具：镜像塔exp原值→服务结算+7→显式回写后真实tower.exp原值+7且等级一致；否则真实塔保持未改。recorder PASS。明确尚未自动启用/须避免旧distribute_tower_exp重复分配，offer清零与整场生命周期未接。
 
+- **回写真实塔后消费已结算offer防重复经验**：write_towers_back匹配并回写成功后清该塔offer；夹具验证写回前7、结算+回写后真实exp+7且offer0。手动新流程不残留，旧distribute仍有；完整启用需统一所有权防旧自动流程重复分配。recorder PASS，未重跑全量。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
