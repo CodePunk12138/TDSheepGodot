@@ -141,7 +141,7 @@
 
 - **本地既有金币公式成功适配噩梦，m2A15轮零偏差**：用LevelConfig.gold_at_score但按真实规则取hardA=yield_val15/hardB=hard_ness1.2、p=刚完成波次key的wiki逐波popu、score=killed_sum_after−1、整点round不除2，公式round((2+1.07p)(sqrt(15+1.2(score))/.39)^(2/3))对15轮实测/原版扣费反推奖励全部逐整数吻合（含失败轮115、Boss10 112、Boss20 127、各普通148/143/152/168/183/172/160等）。不能直接调普通wave_gold：其固定map人口/除2给约半值75而非148。新增ChallengeConfigCatalog.dream_wave_population/nightmare_gold_prediction只读helper，明确是单图有限样本适配非服务端源码；新dream_gold_formula_check 15轮+参数/反例/缺失安全全PASS，详docs/dream_gold_formula_20261226.md。经验池公式仍不能直接套exp_at_score（比值不恒定），保留未知。完整关键清单加入该专项后从头重跑：168通过/0失败/共168，ERROR行0。
 
-- **开始编写噩梦整体本地框架**：新增`NightmareRun`纯内存模型及`nightmare_run_framework_check`：m2A新局10点/4000币/初始mc3+六色4级；按score决定普通或Boss键及popu；黄金适配预测；finish_wave成功/失败入账、普通逐个−1/Boss逐个−3不封顶、失败仍score+1发钱分经验、Boss成功回1封顶10、dp0结束拒结算；gift下一波预告与成功入账；upgrade_tower逐级扣expMax和噩梦币（连续13→16实算583/4491）；整局dict往返。`docs/nightmare_framework_20261226.md`列明：纯模型尚未驱动真实BattleRuntime/未接入口存档，exp池与下一波gift由调用方传入，gift失败不入账是设计假设待样本。
+- **开始编写噩梦整体本地框架**：新增`NightmareRun`纯内存模型及`nightmare_run_framework_check`：m2A新局10点/4000币/初始mc3+六色4级；按score决定普通或Boss键及popu；黄金适配预测；finish_wave成功/失败入账、普通逐个−1/Boss逐个−3不封顶、失败仍score+1发钱分经验、Boss成功回1封顶10、dp0结束拒结算；gift下一波预告与成功入账；upgrade_tower逐级扣expMax和噩梦币（连续13→16实算583/4491）；整局dict往返。`docs/nightmare_framework_20261226.md`列明：纯模型尚未驱动真实BattleRuntime/未接入口存档，exp池与下一波gift由调用方传入，gift失败不入账是设计假设待样本。专项通过、架构通过；完整关键清单现169项从头重跑：169通过/0失败/共169，ERROR行0。
 
 ### 稳定性
 
