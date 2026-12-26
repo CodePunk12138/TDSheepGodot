@@ -195,6 +195,8 @@
 
 - **受管离线噩梦真实波次清空钩子首次跑通**：Session静态唯一受管实例/active_for/detach；battle_scene_root在已有活动Service局+nightmare时自动attach并enable离线；BattleWaves.on_wave_cleared检测后只调settle_offline_test_round，成功跳过旧distribute/主线金银经验通关。真实runtime夹具直接rt.waves.on_wave_cleared()→塔exp1018/offer0、run score1/dp9/next1048，仅一次新结算；architecture/recorder/exp PASS。尚未把大本营Start按钮切真实场景，自动多轮/真实spend仍待。
 
+- **大本营开始按钮已接真实战斗启动路径**：创建本地局成功后LevelLibrary.find("spawn_m2A")→GameSession.start_nightmare→Router.goto(TowerDefenseGame.tscn)，根场景自动attach并启用离线重放；提示明确离线近似非原服。UI测试用launch=false测试分支验证创建路径不跳场景；status_ui/architecture PASS。真实按钮整场启动→波次循环→结束返回尚未端到端验证，下一步需实际运行与修整。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
