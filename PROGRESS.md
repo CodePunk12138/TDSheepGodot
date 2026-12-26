@@ -103,6 +103,8 @@
 
 - **挑战/梦境线上配置变为可读目录**：新增只读`ChallengeConfigCatalog`消费`data/server_20261226/dmap_cfg_fresh.json`与`config_fresh_extract.json.activity.active_dmaps`。可读17张dmaps（名称剥离dmaps_n^本地化占位、难度/收益/间隔/规则），17张active集合与dmaps完全一致；每图6档活动奖励；dm_opt_cfg如pk_gold_factor=2/defeat_boss=1/tower_exp_limit=5；16个狼等级难度段查表（399→25、400→default100）；dm_building wall/tower模板。新增`challenge_config_catalog_check` 8项PASS。仅只读数据目录，尚未生成可玩挑战关卡/奖励UI/完整挑战规则，不把目录接入冒称玩法完成。完整关键清单加入该专项后从头运行：**166通过／0失败／共166，日志ERROR行0**。
 
+- **挑战配置目录扩到解锁链并纠正报告数字**：ChallengeConfigCatalog新增umaps_pass_by47项、maps_order实际46项（前后报告/入库说明曾笼统写47，已用原始JSON核实并更正README/问题清单）、前置列表/要求分数/显示名剥离前缀/dangling前置检查。样本m2Bw4前置m2B、pass_score700、枫威瀑布；47条所有pass_by引用均存在，无悬空边。`challenge_config_catalog_check`从8项扩至11项PASS，architecture PASS。仍是只读目录，未把这些解锁规则接到主线解锁或挑战入口。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
