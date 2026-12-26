@@ -91,13 +91,15 @@
 
 - **线上服务器查证回执与脱敏配置入库**：已给具备浏览器通讯抓取能力的另一个会话发任务并读取结果（原始目录 `D:\desktop\tds_raw\server_probe_5dcb`，只取游戏公开/全局规则，不含凭据）。复核38个音效/音乐常量：36个线上200，仅crit、beatBack（含小写）404；这六个未被导出业务引用的常量（含burn/cold/poison/teleport）确认没有playSound/预加载引用；脚本真正使用的战斗曲只有fight001/004/005/010/011/012，与已还原映射一致。另取得授权只读的签到/活动/挑战配置全局子集，并脱敏复制到`data/server_20261226/`：everyday_gift9档权重、active_dmaps17张、umaps解除链47图、pass_map_gift46项、level_up_gift51项、dmap 17张/11规则/16难度段等。旧缓存与新抓配置一致；未包含账号数据。签到界面/权重发奖和挑战玩法尚未因此自动完成，仅完成数据核实与入库。
 
-- **签到奖励表开始落地**：新增`DailyRewardCatalog`读取线上核实的`everyday_gift`9档（权重和5.2）：金币[min500,max1000]闭区间；高级宝石5种、3种陷阱、wexp_A、rmbbt、sl1..4、texp_A、mc及初级宝石5种按表归一化权重roll。新增`DailyService.claim_daily_reward(rng)`用RewardBundle/RewardApplier实际入账并沿用每天一次、连续天数；明确标注是离线权重近似，不等同原服务器下发的个人hit/miss结果。新增`daily_reward_config_check` 6 PASS（解析/类别/4000次种子分布9档全达/首日领取入账/同日幂等/完整恢复）；daily_service、profile snapshot+restore、inventory、texp及architecture回归通过。签到入口UI/奖励展示仍未做。完整关键清单加入该专项后从头重跑：**164通过／0失败／共164，日志无ERROR行**。
+- **签到奖励表开始落地**：新增`DailyRewardCatalog`读取线上核实的`everyday_gift`9档（w和5.2，递增至1.0）：金币[min500,max1000]闭区间；高级宝石5种、3种陷阱、wexp_A、rmbbt、sl1..4、texp_A、mc及初级宝石5种按原表递增w作为累计概率阈值roll。新增`DailyService.claim_daily_reward(rng)`用RewardBundle/RewardApplier实际入账并沿用每天一次、连续天数；明确标注是离线权重近似，不等同原服务器下发的个人hit/miss结果。新增`daily_reward_config_check` 6 PASS（解析/类别/4000次种子分布9档全达/首日领取入账/同日幂等/完整恢复）；daily_service、profile snapshot+restore、inventory、texp及architecture回归通过。签到入口UI/奖励展示仍未做。完整关键清单加入该专项后从头重跑：**164通过／0失败／共164，日志无ERROR行**。
 
 - **每日签到入口与领奖UI可用**：大本营≡菜单新增「每日签到」，打开新增的模态签到层（连续天数、今日可领/已领状态、领取按钮、本次奖励文字、关闭/Esc）。领取按钮真实调用DailyService.claim_daily_reward，成功后PlayerProfile.flush并刷新HUD金币；同日再次触发不加钱/不涨连续。新增`daily_signin_ui_check` 6 PASS，真实按钮链路产出本次获得lan1×1并恢复测试前存档；camp_hover/menu_bubble/profile_restore/architecture通过。当前为项目自绘简洁模态，不复刻原版签到逐帧美术。加入后完整关键清单从头运行：**165通过／0失败／共165，日志无ERROR行**。
 
 - **签到连续天数补漏签重置**：原DailyService跨天只清claimed，却保留旧streak，玩家漏签多天后仍继续累加，不符合“连续签到”。现_refresh用真正领取日last_claim_date与今天UTC日差：gap>1把streak归零；次日仅打开界面不领（gap=1）不会提前清零，连续领取保持+1，断签后重新从1开始。daily_service_check扩充这些断言并通过，daily_reward_config/daily_signin_ui/profile_restore/architecture通过。完整关键清单从头重跑：**165通过／0失败／共165，ERROR行0**。
 
 - **签到奖励显示本地化名称**：DailyRewardCatalog标签不再直接显示lan1/rmbbt等内部ID；宝石走GemCatalog.display_name、卡片/物品走ItemCatalog.display_name，缺名称表时安全回退ID。daily_signin_ui_check实际结果由“lan1×1”变为“魔铲×1”且全部通过；daily_reward_config_check通过。完整关键清单加入后从头重跑：165通过/0失败/共165，日志ERROR行0。
+
+- **更正签到概率解释**：初版把everyday_gift的w当普通权重除以总和5.2，导致首档约3%、末档约19%；但w严格递增且末档恰为1.0，是累计概率阈值。已改为rng.randf()后取首个w>r的档，理论各档15%/5%/15%/15%/10%/5%/15%/15%/5%。4000次固定种子实测[623,212,576,566,412,210,570,610,221]全达且接近期望；仍属离线近似，不能证明服务器内部实现。daily_reward_config_check6 PASS并更新测试标题。
 
 ### 稳定性
 
