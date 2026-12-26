@@ -159,6 +159,8 @@
 
 - **噩梦棒棒糖接入既有真实库存API**：NightmareService.enter_with_inventory(map_id)仅在免费名额用完后显式调ItemInventory.use_item("rmbbt",1)，成功才开局、不足返回null；不绕过库存。为不消耗用户正式库存，测试未实际走消耗，仅服务回归/架构PASS（可注入回调仍由13项测试覆盖）。入口UI/战斗适配仍待做。
 
+- **大本营新增噩梦模式菜单入口（只读状态层）**：≡菜单新增“噩梦模式”，打开NightmareStatusOverlay读取真实NightmareService当前局，显示m2A/美梦点/噩梦币/波数/免费资格，未开或已结束有对应提示，明确标注战斗入口尚在接入；不提前扣票、不假开战，关闭不丢局。新增nightmare_status_ui_check真实场景7项PASS并加入清单（共172项）；本轮未重跑完整全量。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
