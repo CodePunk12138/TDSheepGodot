@@ -153,6 +153,8 @@
 
 - **最终真实抓包912事件/103回包入库，修正负dp与failed_num口径**：冻结`data/dream_live_capture_20261226_2100/`，笔记`docs/dream_live_capture_final_20261226.md`。抓包已停、代理证书恢复；99success/4failed完整回包+2次断连无回包(seq645/815)。failed_num是扣点总数不是漏狼个数：末轮列3普通+1Boss→failed_num6，dp4→-2；dp不clamp0，<=0结束并自动user.get恢复dmid null/dmap_free1。AMF3原始jsonl dp为U29需符号还原。金币公式对最终41个无dmap写动作直接正收入轮41/41吻合。NightmareRun修为允许dp负值并更新断言通过。新原始动作含塔建造、embed_gem等已冻结未全接。
 
+- **噩梦局间服务与Profile持久化落地**：新增`NightmareService`（当前局快照、首进免费标记、继续局免费、免费用后付费需显式ticket_consumer成功、结束局保留待确认、begin_new_cycle重置免费、不暗扣真实库存）与`nightmare_service_check`；ProfileSnapshot/SaveCoordinator升v3新增nightmare字段，PlayerProfile快照/恢复接入，旧档默认兼容。专项service、profile_snapshot、player_profile、player_profile_restore、profile_bootstrap、nightmare_run_framework、architecture均PASS；关键清单增service测试（171项，本轮未重跑完整全量）。仍未接入口UI/真实战斗/现实奖励结算。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
