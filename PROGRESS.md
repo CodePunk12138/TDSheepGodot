@@ -147,6 +147,8 @@
 
 - **DoT/陷阱击杀不再冒领塔经验击杀份额**：原版+20归属直接致死子弹；项目旧on_died按last_hit_tower，会被之前命中留下的塔在毒伤随后致死时误领。Enemy新增kill_offer_tower，EnemyDamage在HP首次<=0瞬间冻结归因：仅source是塔、非direct、damage_kind空（直接弹/范围）才非空；毒/火/诅咒direct状态伤害、链接、陷阱、环境致死清空。battle_spawn.on_died只用kill_offer_tower.add_offer(20)，last_hit_tower保留给其它统计。enemy.gd行数约束已调整回1000内。nightmare_exp_check、normal_death_fade_check、death_delay_check、burst_death_check、burn_cold_damage_check、architecture均PASS；随后已补`kill_offer_attribution_check`真实战斗行为回归：塔打伤但毒伤收尾→塔offer保持0；塔直接致死→获+20；测试PASS并加入关键清单（现170项，本轮未重新完整跑全量）。
 
+- **被动抓包扩展至47轮，金币公式复核并修正Boss高段人口**：新快照`data/dream_live_capture_20261226_2008/`（316事件/47组pk；含后续塔建造/镶嵌等新动作原始记录）。用干净无动作轮核对金币模型：32轮中31轮吻合，仅Boss50(score50)实测+159而预测175；wiki默认m2A popu[50]=19，按17预测159精确。已在nightmare_gold_prediction对m2A Boss键采用实测校准人口17（Boss10/20/50均验证），dream_gold_formula_check加Boss50案例通过、nightmare_run_framework_check通过；待以后真实Boss高段样本继续验证30/40/60等。全量170本轮被启动但长时间停在前段，已终止不报全量成功。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
