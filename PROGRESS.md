@@ -131,6 +131,8 @@
 
 - **真实漏怪失败与战斗造墙样本确认规则**：冻结19:18 88事件/7组pk入`data/dream_live_capture_20261226_1918/`，笔记`docs/dream_live_capture_20261226_1918.md`。玩家故意漏2只weisuol：请求sign failed、failed_num2、failed_wolfs两只、spend{}、exp_tower总1320；回包rc0 dp10→8（普通各扣1），killed_sum11→12（失败也计波），status1继续给下一波wolf3。失败波仍完整分经验：4_0已升Lv13先扣1149再+816→1067；8_3 2070+504→2574；exp1320→1335下一池。wall9_5先remove data:true再create qiang wall data:{}；回包仍保留该墙。用户澄清：拆9_5发生在点击开始前，重建发生在战斗中→本样本只实证战前拆墙/战中建墙，未实证战中拆墙或卖塔。源码Wall.sendSell无战斗拦截且梦中不退款（仍待实机验证）、Tower.sendSell有战斗拦截；新建wall按buildCost扣10。由升级172+新墙10推算R7波次金币约115（自动报告105漏算墙费，已笔记纠正），仍推导待直接前后快照。properties不变；下一波gift card.mc1尚未入账，失败样本验证gift随下一波待得而非立刻发。
 
+- **三轮无升级实测直接金币奖励并确认物品gift入账**：冻结19:24 106事件/10组pk（9成功1失败）到`data/dream_live_capture_20261226_1924/`，笔记`docs/dream_live_capture_20261226_1924.md`。R8-R10无任何花费：gold2703→2851(+148)→2994(+143)→3146(+152)，三轮成功均正向但非固定；exp池1335→1478→1498→1567且逐塔入账10/10成立（4_0 Lv13：1067→2138→3460→4881；8_3 Lv3：2574→2838→2994→3071），dp8普通成功不变。修正“每波都送随机道具”：gift在上一回包随下一波预告，可能为空；R7失败后下一波wolf3 gift card.mc1，R8完胜后实入账card.mc4→5；R8回包下一波wolf4 gift snarp.dicicao2(初级地刺草)1，R9完胜后实入账0→1；R9/R10回包下一波wolf5/6 gift{}，R10后properties不变。成功pk回包直接更新properties无额外领取；金币/经验/掉落概率公式仍待更多不同样本。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
