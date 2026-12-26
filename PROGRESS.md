@@ -203,6 +203,8 @@
 
 - **真实受管TowerDefenseGame场景跑通连续三波与dp耗尽失败**：自动attach/离线池1018→真实建塔wave1普通漏1获1018、offer0、dp9/score1/next1048；同一塔wave2成功再+1048=2066、next1078、dp9、只一次新结算；设dp1后wave3漏1→dp0、塔再+1078并清offer、runtime last_outcome.victory=false真实失败结束而非主线胜利。7项PASS/exit0/此轮无资源告警。仍夹具直调on_wave_cleared非玩家实际三波，spend/自动节奏/UI全链待验。
 
+- **真实大本营开始→Router切换→受管场景端到端通过**：新增常驻root观察者nightmare_router_e2e_check，实际点StartLocalNightmareButton触发Router淡出/change_scene_to_file(TowerDefenseGame.tscn)/淡入完成，current_scene自动attach同一本地局并离线，m2A/spawn_m2A/初始池1018。3项PASS exit0，测试恢复Service并flush Profile。菜单入口由status_ui_check另证。仍未打真实怪物多波/结束返回UI。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
