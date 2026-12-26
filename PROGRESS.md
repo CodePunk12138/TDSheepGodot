@@ -91,7 +91,7 @@
 
 - **线上服务器查证回执与脱敏配置入库**：已给具备浏览器通讯抓取能力的另一个会话发任务并读取结果（原始目录 `D:\desktop\tds_raw\server_probe_5dcb`，只取游戏公开/全局规则，不含凭据）。复核38个音效/音乐常量：36个线上200，仅crit、beatBack（含小写）404；这六个未被导出业务引用的常量（含burn/cold/poison/teleport）确认没有playSound/预加载引用；脚本真正使用的战斗曲只有fight001/004/005/010/011/012，与已还原映射一致。另取得授权只读的签到/活动/挑战配置全局子集，并脱敏复制到`data/server_20261226/`：everyday_gift9档权重、active_dmaps17张、umaps解除链47图、pass_map_gift46项、level_up_gift51项、dmap 17张/11规则/16难度段等。旧缓存与新抓配置一致；未包含账号数据。签到界面/权重发奖和挑战玩法尚未因此自动完成，仅完成数据核实与入库。
 
-- **签到奖励表开始落地**：新增`DailyRewardCatalog`读取线上核实的`everyday_gift`9档（权重和5.2）：金币[min500,max1000]闭区间；高级宝石5种、3种陷阱、wexp_A、rmbbt、sl1..4、texp_A、mc及初级宝石5种按表归一化权重roll。新增`DailyService.claim_daily_reward(rng)`用RewardBundle/RewardApplier实际入账并沿用每天一次、连续天数；明确标注是离线权重近似，不等同原服务器下发的个人hit/miss结果。新增`daily_reward_config_check` 6 PASS（解析/类别/4000次种子分布9档全达/首日领取入账/同日幂等/完整恢复）；daily_service、profile snapshot+restore、inventory、texp及architecture回归通过。签到入口UI/奖励展示仍未做。
+- **签到奖励表开始落地**：新增`DailyRewardCatalog`读取线上核实的`everyday_gift`9档（权重和5.2）：金币[min500,max1000]闭区间；高级宝石5种、3种陷阱、wexp_A、rmbbt、sl1..4、texp_A、mc及初级宝石5种按表归一化权重roll。新增`DailyService.claim_daily_reward(rng)`用RewardBundle/RewardApplier实际入账并沿用每天一次、连续天数；明确标注是离线权重近似，不等同原服务器下发的个人hit/miss结果。新增`daily_reward_config_check` 6 PASS（解析/类别/4000次种子分布9档全达/首日领取入账/同日幂等/完整恢复）；daily_service、profile snapshot+restore、inventory、texp及architecture回归通过。签到入口UI/奖励展示仍未做。完整关键清单加入该专项后从头重跑：**164通过／0失败／共164，日志无ERROR行**。
 
 ### 稳定性
 
