@@ -93,7 +93,7 @@
 
 - **签到奖励表开始落地**：新增`DailyRewardCatalog`读取线上核实的`everyday_gift`9档（权重和5.2）：金币[min500,max1000]闭区间；高级宝石5种、3种陷阱、wexp_A、rmbbt、sl1..4、texp_A、mc及初级宝石5种按表归一化权重roll。新增`DailyService.claim_daily_reward(rng)`用RewardBundle/RewardApplier实际入账并沿用每天一次、连续天数；明确标注是离线权重近似，不等同原服务器下发的个人hit/miss结果。新增`daily_reward_config_check` 6 PASS（解析/类别/4000次种子分布9档全达/首日领取入账/同日幂等/完整恢复）；daily_service、profile snapshot+restore、inventory、texp及architecture回归通过。签到入口UI/奖励展示仍未做。完整关键清单加入该专项后从头重跑：**164通过／0失败／共164，日志无ERROR行**。
 
-- **每日签到入口与领奖UI可用**：大本营≡菜单新增「每日签到」，打开新增的模态签到层（连续天数、今日可领/已领状态、领取按钮、本次奖励文字、关闭/Esc）。领取按钮真实调用DailyService.claim_daily_reward，成功后PlayerProfile.flush并刷新HUD金币；同日再次触发不加钱/不涨连续。新增`daily_signin_ui_check` 6 PASS，真实按钮链路产出本次获得lan1×1并恢复测试前存档；camp_hover/menu_bubble/profile_restore/architecture通过。当前为项目自绘简洁模态，不复刻原版签到逐帧美术。
+- **每日签到入口与领奖UI可用**：大本营≡菜单新增「每日签到」，打开新增的模态签到层（连续天数、今日可领/已领状态、领取按钮、本次奖励文字、关闭/Esc）。领取按钮真实调用DailyService.claim_daily_reward，成功后PlayerProfile.flush并刷新HUD金币；同日再次触发不加钱/不涨连续。新增`daily_signin_ui_check` 6 PASS，真实按钮链路产出本次获得lan1×1并恢复测试前存档；camp_hover/menu_bubble/profile_restore/architecture通过。当前为项目自绘简洁模态，不复刻原版签到逐帧美术。加入后完整关键清单从头运行：**165通过／0失败／共165，日志无ERROR行**。
 
 ### 稳定性
 
