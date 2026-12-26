@@ -211,6 +211,8 @@
 
 - **新增噩梦波次资料源NightmareWaveCatalog**：读取最终抓包观测after_score→下一波type/key/data，真实例score8→wolf9十只、score9→boss10十二只、score109→boss10循环十二只；缺采score90/开局前分数明确回退wiki默认近似并标source，未知地图空。新nightmare_wave_catalog_check PASS并加清单共177项；architecture PASS，仅数据源尚未接到BattleWaves生成。
 
+- **真实观测波次可构建固定有序WaveEntry**：WaveEntry新增scripted_enemy_ids，BattleWaves.compose_wave在该列表非空时按服务端观测顺序逐个EnemyData映射，不再主线权重抽取；NightmareWaveCatalog.build_wave_entry把score9→Boss10的12只真实列表构建为Boss WaveEntry(count12/order完整/唯一类型与等权备用池)；缺采score90回退wiki仍可构建。interval=3秒为显式离线近似，未逐帧核对实抓时机。catalog/architecture PASS；尚未拿这些Entry替换实际on_wave_requested开波。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
