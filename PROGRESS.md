@@ -115,6 +115,8 @@
 
 - **修正随机Boss漏过时只扣1点的错误**：接trespass_boss后发现旧nightmare逻辑用EnemyStats.is_formal_boss(pop>=100)判Boss，但原版Monster.isBoss直接取monsterData.isBoss，项目EnemyCatalog注释明确is_boss=true含正式+随机共101只，正式pop>=100仅80只；随机Boss因此被误当普通狼扣1而不是3。battle_spawn现改用enemy.is_boss()交给ChallengeConfigCatalog.trespass_loss。nightmare_exp_check新增随机Boss实例，实扣3点通过；architecture通过。完整关键清单从头重跑：**166通过／0失败／共166，ERROR行0**。
 
+- **梦境排行名次→六档奖励展示映射**：按原版DreamListAwardPanelFun.check_whichSpace与线上dsort["1","2","3","4-10","11-20","21-30"]，ChallengeConfigCatalog新增dream_rank_tier/gift_for_rank：第1名→档0，第2→1，第3→2，4..10→3，11..20→4，21..30→5，0/31未入榜→-1且Bundle null。实测m0G第21名→第6档(hei1×3+dalic×2)。challenge_config_catalog_check扩2项共18 PASS；仅排名奖励只读展示映射，不是手动领取，也未伪造本地排行榜。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
