@@ -151,6 +151,8 @@
 
 - **噩梦框架/份额归因修正后完整全量通过**：重启完整关键清单从头跑完，170通过/0失败/共170，日志ERROR行0。覆盖NightmareRun框架、真实金币公式16案例（含Boss50校准）、实际fire份额与毒杀归因、DoT死亡及既有功能。此前一次全量停滞已终止，不算通过；本次为完整重跑实测结果。
 
+- **最终真实抓包912事件/103回包入库，修正负dp与failed_num口径**：冻结`data/dream_live_capture_20261226_2100/`，笔记`docs/dream_live_capture_final_20261226.md`。抓包已停、代理证书恢复；99success/4failed完整回包+2次断连无回包(seq645/815)。failed_num是扣点总数不是漏狼个数：末轮列3普通+1Boss→failed_num6，dp4→-2；dp不clamp0，<=0结束并自动user.get恢复dmid null/dmap_free1。AMF3原始jsonl dp为U29需符号还原。金币公式对最终41个无dmap写动作直接正收入轮41/41吻合。NightmareRun修为允许dp负值并更新断言通过。新原始动作含塔建造、embed_gem等已冻结未全接。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
