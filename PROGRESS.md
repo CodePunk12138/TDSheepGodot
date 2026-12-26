@@ -219,6 +219,8 @@
 
 - **真实start_normal_wave固定序列行为断言PASS**：managed_scene_check在自动attach后真实rt.start_normal_wave()（score0 wiki回退固定普通序列）→检查rt.waves._wave_composition所有EnemyData.wolf_id与实际构造的scripted_enemy_ids顺序/数量逐项相等、tier NORMAL，不为主线WaveProgram随机；stop_wave后继续建塔/三波结算全部8项PASS exit0。此前仅构造对象断言，现有真实开波实际组成验证；尚未逐只等待生成并实战击退。
 
+- **真实受管开波首个Enemy节点出生验证**：managed_scene_check在start_normal_wave首拍后读真实enemy_container，有1只Enemy节点（9只序列第一只），其data.wolf_id顺序等于固定抓包序列前缀；再stop重新托管三波回归。现在9项PASS/exit0：从波次组成锁定到真实节点首只出生均符合。尚未等待完整9只生成/实战击杀/自动清波及精确血量时序。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
