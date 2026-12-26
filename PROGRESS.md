@@ -197,6 +197,8 @@
 
 - **大本营开始按钮已接真实战斗启动路径**：创建本地局成功后LevelLibrary.find("spawn_m2A")→GameSession.start_nightmare→Router.goto(TowerDefenseGame.tscn)，根场景自动attach并启用离线重放；提示明确离线近似非原服。UI测试用launch=false测试分支验证创建路径不跳场景；status_ui/architecture PASS。真实按钮整场启动→波次循环→结束返回尚未端到端验证，下一步需实际运行与修整。
 
+- **真实TowerDefenseGame场景自动托管与新塔补镜像跑通**：activity service局+start_nightmare(spawn_m2A)→真实场景_ready自动attach并离线池1018；开局后建塔→rt.waves.on_wave_cleared自动走唯一钩子（结算前sync新塔）→真实exp1018/offer0、run dp9/score1/next1048、镜像exp1018；5项PASS。独立退出有2 resources still in use告警，不改写为全量零ERROR；Router按钮整链仍待真实验证。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
