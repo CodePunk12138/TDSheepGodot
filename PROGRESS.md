@@ -207,6 +207,8 @@
 
 - **Router端到端回归修复测试污染**：首次并入全量时nightmare_router_e2e_check因大本营_ready恢复旧Profile使Start按钮没出现，同时进入spawn_m2A留下待续战存档导致world_map_marker_check误判该图未锁。修复：camp就绪后重置服务、顶部输出PASS、清理本测试产生的spawn_m2A BattleSave。router单独3项PASS exit0且world_map_marker 81项PASS；正重跑全量确认，未把首次失败隐去。修复后完整176项从头重跑：**176通过/0失败/共176，ERROR行0，runner exit0**。
 
+- **从最终103回包提取噩梦真实下一波序列，供替换主线波次生成**：新增`data/dream_offline_m2a_observed_waves.json`，after_score→next_wolfs_type/key/data/gift共102个观测（score6..109缺断连90/100，score0..5开局前未知；例score9下一波boss20 10只，score10→wolf1 9只，score109→Boss key10 12只）。离线参考数据不是服务端生成公式，尚未接入运行波次生成。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
