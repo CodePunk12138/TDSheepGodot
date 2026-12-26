@@ -95,7 +95,7 @@
 
 - **每日签到入口与领奖UI可用**：大本营≡菜单新增「每日签到」，打开新增的模态签到层（连续天数、今日可领/已领状态、领取按钮、本次奖励文字、关闭/Esc）。领取按钮真实调用DailyService.claim_daily_reward，成功后PlayerProfile.flush并刷新HUD金币；同日再次触发不加钱/不涨连续。新增`daily_signin_ui_check` 6 PASS，真实按钮链路产出本次获得lan1×1并恢复测试前存档；camp_hover/menu_bubble/profile_restore/architecture通过。当前为项目自绘简洁模态，不复刻原版签到逐帧美术。加入后完整关键清单从头运行：**165通过／0失败／共165，日志无ERROR行**。
 
-- **签到连续天数补漏签重置**：原DailyService跨天只清claimed，却保留旧streak，玩家漏签多天后仍继续累加，不符合“连续签到”。现_refresh用真正领取日last_claim_date与今天UTC日差：gap>1把streak归零；次日仅打开界面不领（gap=1）不会提前清零，连续领取保持+1，断签后重新从1开始。daily_service_check扩充这些断言并通过，daily_reward_config/daily_signin_ui/profile_restore/architecture通过。
+- **签到连续天数补漏签重置**：原DailyService跨天只清claimed，却保留旧streak，玩家漏签多天后仍继续累加，不符合“连续签到”。现_refresh用真正领取日last_claim_date与今天UTC日差：gap>1把streak归零；次日仅打开界面不领（gap=1）不会提前清零，连续领取保持+1，断签后重新从1开始。daily_service_check扩充这些断言并通过，daily_reward_config/daily_signin_ui/profile_restore/architecture通过。完整关键清单从头重跑：**165通过／0失败／共165，ERROR行0**。
 
 ### 稳定性
 
