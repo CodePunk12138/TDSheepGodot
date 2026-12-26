@@ -173,6 +173,8 @@
 
 - **开始真实战斗→噩梦适配：新增只读回合采集器**：`NightmareBattleRecorder`旁听真实BattleRuntime wave_started/enemy_leaked，记录漏怪wolf_id及enemy.is_boss标记；capture_exp_offers只读塔container中未满级offer>0塔为x_y→offer，不清offer不改战斗；snapshot附空spend由陷阱层以后补。新nightmare_battle_recorder_check在真实噩梦战斗夹具PASS、architecture PASS，加入清单共173项（本轮未全量）。仍只采集未接服务/未映射塔位到存档/下一池发奖。
 
+- **真实战斗采集结果已能组装并驱动NightmareService结算**：NightmareRun.allocate_offer_exp按floor份额+顺次余数；Recorder.settlement_arguments只读组织漏怪/Boss flags、exp_tower、next池/gift；Service.finish_from_recorder真实夹具验证普通漏1→业务failed/dp10→9/score+1/金币入账/next池55/gift待得未提前。recorder/run framework/service/architecture PASS。仍缺真实塔位到存档映射(夹具exp_applied0)、陷阱spend采集、入口启动/状态回写；未冒称可玩。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
