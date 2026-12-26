@@ -225,6 +225,8 @@
 
 - **噩梦spend开始读取真实陷阱本回合使用次数**：Recorder.capture_spend遍历runtime.trap_container的Trap.uses_used_wave>0按%x_y→次数；settlement_arguments/会话offline在未显式提供spend时用该真实采集，否则传参优先。managed_scene/architecture PASS仅代码编译与回归；尚未搭建真实触发陷阱用例验证spend与抓包一致，不冒称已实测。
 
+- **真实Trap计数→spend坐标键采集断言PASS**：recorder_check在真实rt.trap_container添加Trap节点设cell2,3/uses_used_wave13→capture_spend()严格{"2_3":13}；设0→空表不写。原生陷阱触发计数累加本身由既有trap_behavior_check覆盖，本轮未新增实际敌人踩陷阱端到端。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
