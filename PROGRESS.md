@@ -81,7 +81,7 @@
 
 - **音效恢复断言稳定性修正与全量收口**：开关语义修改后首次全量出现161通过/1失败，唯一失败为audio_config_check重开音乐位置断言：seek后立即读取，在负载下Dummy音频线程尚未混音仍读到0。实现未改，测试等待0.08s混音更新并按headless小步进容差断言；单独连跑3次均17 PASS，再从头全量：**162通过／0失败／共162，日志无ERROR行**。原版全量.playSound显式参数审计只见lightning两处(塔/陷阱)带音量0.5；项目塔即时闪电已按孤立目标0.5，当前项目traps.json无原版闪电陷阱KIND_LIGHTNING数据，未凭空加陷阱种。
 
-- **修复空槽镶嵌塔仍开火的错误**：原版`Tower.checkFire`首先判本体无bulletId且无CHANGE_BULLET即return；镶嵌塔的子弹来自宝石技能包，空槽不应有任何开火动作。项目旧逻辑仍会索敌、消耗冷却、播magicFire、触发本体攻击Tween并打出默认弹。现`Tower._tick`在冷却扣减前判空槽直接return，`TowerCombat.fire`入口再加第二道保护；镶入真实宝石后恢复原攻击，取下再次禁止。新增`gem_tower_no_gem_fire_check` 12 PASS：有射程内活狼目标时空槽冷却保持1.0、scale保持1、无音无弹；装gem后实际冷却推进/形变；remove后再次全禁；直接fire也拦截。tower_gem_semantics、tower_effect、architecture（tower.gd 800行预算）通过。
+- **修复空槽镶嵌塔仍开火的错误**：原版`Tower.checkFire`首先判本体无bulletId且无CHANGE_BULLET即return；镶嵌塔的子弹来自宝石技能包，空槽不应有任何开火动作。项目旧逻辑仍会索敌、消耗冷却、播magicFire、触发本体攻击Tween并打出默认弹。现`Tower._tick`在冷却扣减前判空槽直接return，`TowerCombat.fire`入口再加第二道保护；镶入真实宝石后恢复原攻击，取下再次禁止。新增`gem_tower_no_gem_fire_check` 12 PASS：有射程内活狼目标时空槽冷却保持1.0、scale保持1、无音无弹；装gem后实际冷却推进/形变；remove后再次全禁；直接fire也拦截。tower_gem_semantics、tower_effect、architecture（tower.gd 800行预算）通过。完整关键清单加入该回归后从头重跑：**163通过／0失败／共163，日志无ERROR行**。
 
 ### 稳定性
 
