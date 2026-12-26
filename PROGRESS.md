@@ -10,6 +10,15 @@
 - 撤回范围包括：噩梦整局模型、局间与结算服务、大本营噩梦入口／状态面板／票券与宝箱流程、噩梦专用存档字段与独立存档命名空间、独立噩梦币与五种 fresh 噩梦塔表、即时建塔／升级、独立噩梦 HUD 与美梦点动画、塔份额／击杀归因及升级经验需求调整、受管真实战斗接线（只读记录器、会话、固定波次、离线重放、自动结算回写）及其专项测试。
 - 正常前线的每日进展继续保留（见 2026-12-25 及更早）。噩梦规则与数据的只读调研仅作内部研究资料，不代表可玩的噩梦模式。
 
+### 正常前线进展（2026-12-27 更新）
+
+- **回归基线**：回滚后正常清单 `tools/verify/run_key_tests.ps1` 正式全量 **172通过／0失败／共172，runner exit0**（隔离临时 APPDATA，172份逐项日志一一对应且全部 PASS）。**不称 ERROR-free**：逐项日志有 35 行 `ERROR:`／26 个测试（22 个 resources-still-in-use、4 条 RID leaked、9 条非泄漏、含故意负例，类别有重叠），**SCRIPT ERROR 0**；退出资源告警待清理。
+- **黑宝石 ComAP 时序**：连击追加弹不再与主射堆在同一 tick，改为按 0.08 秒（40ms 逻辑步长下 2 步）逐发追加，且每发后重置冷却。新增 `combo_attack_timing_check`，以真实 `hei3` 哨塔和手推 tick 验证主射、追加弹时点及末发后下一轮主射。近似边界：单次推进 `steps>1` 时批量补发与冷却重置较原版逐 tick 有 ≤1 tick 差，目标提前失效时会取消剩余追加弹，不宣称完全逐帧等价。
+- **怪物离地阴影**：阴影 alpha 与 scale 改按原版 `LayerShadow` 高度公式 `clamp((4000-height)/4000, 0, 1)` 随离地高度衰减，落地恢复；`flying_path_check` 旧固定系数断言同步更新，新增 `enemy_shadow_height_check`。
+- **陷阱配置对齐**：`data/traps.json` 对照原版 `properties.snarp` 对齐 18 处字段——16 处 `cooldown`（含补齐缺省 0.1 秒，`dicicao1-4` 改 0.5 秒、`bushoujia1/2` 0.1 秒、`bushoujia3/4` 3.0／3.5 秒等），加 `bushoujia1.stun` 0.4 秒、`guoqing1.knockback_cells` 0.5 格；新增 `trap_data_check` 校验 20 条陷阱的冷却／次数／伤害／控制及商店目录引用。陷阱近似映射等其他数据缺口未动，不宣称全部原版化。
+- **狼群空仓 HUD**：正常前线普通波备战且 `WaveGather.available<=0` 时，右下狼群面板改显问号狼（`set_grade(6)`），Start／Auto／Pay 三键禁用并显示既有灰态，Start tooltip 沿用 `WaveGather.status_text` 倒计时；只读现有库存数据，不调用 `consume`、不改价格／自动调度／存档，Boss、战斗中、auto_waves、已结束等原分支不变。新增 `wolf_stock_empty_hud_check`（18 条断言）。口径：空仓判断与倒计时用项目现有 `WaveGather` 数据，不是重做原版狼群刷新或库存算法。
+- **模式架构 P1-0：纯契约、零热路径**：新增 `systems/modes/` 的 `BattleRunContext`、`BattleModeRegistry`、`BattleModeDriver`、升级报价／清波事实及前线委派壳等纯 `RefCounted` 契约，注册表只登记正常前线；不接入现有战斗 Runtime／热路径，不改既有业务、存档、UI 或事件顺序，nightmare 未注册。新增 `battle_mode_contract_check`、`frontline_mode_driver_check`。这只是后续接缝的契约骨架，不代表模式迁移已完成或噩梦可玩。
+
 ## 2026-12-26
 
 本日曾集中记录受管噩梦模式的整局、独立货币与塔表、HUD、存档和战斗接线进展；这些内容已按 2026-12-27 的更正整体撤回，不再属于当前功能，回滚前的测试结果也不再对应当前代码。正常前线相关进展见 2026-12-25 节中的音频、每日签到、挑战配置只读目录等记录。
