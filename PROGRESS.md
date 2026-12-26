@@ -205,7 +205,7 @@
 
 - **真实大本营开始→Router切换→受管场景端到端通过**：新增常驻root观察者nightmare_router_e2e_check，实际点StartLocalNightmareButton触发Router淡出/change_scene_to_file(TowerDefenseGame.tscn)/淡入完成，current_scene自动attach同一本地局并离线，m2A/spawn_m2A/初始池1018。3项PASS exit0，测试恢复Service并flush Profile。菜单入口由status_ui_check另证。仍未打真实怪物多波/结束返回UI。
 
-- **Router端到端回归修复测试污染**：首次并入全量时nightmare_router_e2e_check因大本营_ready恢复旧Profile使Start按钮没出现，同时进入spawn_m2A留下待续战存档导致world_map_marker_check误判该图未锁。修复：camp就绪后重置服务、顶部输出PASS、清理本测试产生的spawn_m2A BattleSave。router单独3项PASS exit0且world_map_marker 81项PASS；正重跑全量确认，未把首次失败隐去。
+- **Router端到端回归修复测试污染**：首次并入全量时nightmare_router_e2e_check因大本营_ready恢复旧Profile使Start按钮没出现，同时进入spawn_m2A留下待续战存档导致world_map_marker_check误判该图未锁。修复：camp就绪后重置服务、顶部输出PASS、清理本测试产生的spawn_m2A BattleSave。router单独3项PASS exit0且world_map_marker 81项PASS；正重跑全量确认，未把首次失败隐去。修复后完整176项从头重跑：**176通过/0失败/共176，ERROR行0，runner exit0**。
 
 ### 稳定性
 
