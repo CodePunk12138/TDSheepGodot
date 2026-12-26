@@ -87,7 +87,7 @@
 
 - **修复战斗结束音乐未自动停止**：复核原版MapTimer.stopTimer由GameMap.endFight最前调用。项目虽在BattleResult.on_victory/on_defeat调用stop_music，但用户实际仍遇到结束不停；不再只依赖结果方法某一条路径。现在BattleSceneRoot连接battle_runtime.events.level_ended，一广播立即stop_music；_process兜底发现phase ENDED且仍播本场track也立即stop；保留结果方法显式停止。`clear_reward_check`新增真实验证：通关前强行play当前地图track并确认playing，然后result.on_victory后断言current_music_id空且AudioManager.music_player().playing=false——PASS；audio_config_check22 PASS、architecture PASS。此次加固前全量163已通过，加固后直接相关专项通过。
 
-- **修复“关音乐开战，再打开音乐无声”**：play_music原先在music_enabled=false时先return，MusicPlayer尚未创建但current_music_id已记下；之后点开音乐_apply_bus_state因player==null无法恢复。现关闭时仍创建MusicPlayer、装载并记住当前fight曲但不play；点开即play该曲。audio_config_check新增2项现24 PASS（关闭首次请求fight002→仅记住/不播→打开后playing且current=fight002）。
+- **修复“关音乐开战，再打开音乐无声”**：play_music原先在music_enabled=false时先return，MusicPlayer尚未创建但current_music_id已记下；之后点开音乐_apply_bus_state因player==null无法恢复。现关闭时仍创建MusicPlayer、装载并记住当前fight曲但不play；点开即play该曲。audio_config_check新增2项现24 PASS（关闭首次请求fight002→仅记住/不播→打开后playing且current=fight002）。含结束音乐三层保护与关音乐开局恢复的全量163项从头通过：163通过/0失败/共163，ERROR行0。
 
 ### 稳定性
 
