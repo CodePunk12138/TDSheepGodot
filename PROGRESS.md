@@ -107,6 +107,8 @@
 
 - **签到9档全部经过实际RewardApplier分发测试**：此前专项只验Bundle构成和随机领取中的一个档；新增ProbeTarget，对9档逐一调用RewardApplier.apply并逐项比较金币/宝石/物品结果与Bundle一致。daily_reward_config_check扩至7 PASS；覆盖所有类别，不再只靠被抽中的单档入账。
 
+- **挑战/活动奖励转为可入账Bundle**：ChallengeConfigCatalog新增gift_bundle(map,tier)读取17张活动图dmap_gifts；102个档全部生成非空RewardBundle，gem进gems、card/snarp进items。实测m0G第1档：hei4×3、ybb×1、dalic×5、lqxfj×1；越界档返回null。新增initial_bundle解析dm_opt_cfg.init_properties：初始金币4000、mc×3及六类4级宝石。challenge_config_catalog_check由11项扩至14项PASS。仍未真正发放这些奖励或生成可玩挑战/活动界面。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
