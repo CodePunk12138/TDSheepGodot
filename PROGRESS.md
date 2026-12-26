@@ -157,6 +157,8 @@
 
 - **噩梦局经真实Profile落盘往返可恢复**：扩展nightmare_service_check，经SaveCoordinator.save/load真实user://文件到PlayerProfile.restore，恢复m2A进行中score1与免费用标记；13项PASS，临时文件清理。确认第71轮持久化不是仅字典往返；启动加载路径本来由ProfileBootstrap调用PlayerProfile.restore。仍未接UI/战斗。
 
+- **噩梦棒棒糖接入既有真实库存API**：NightmareService.enter_with_inventory(map_id)仅在免费名额用完后显式调ItemInventory.use_item("rmbbt",1)，成功才开局、不足返回null；不绕过库存。为不消耗用户正式库存，测试未实际走消耗，仅服务回归/架构PASS（可注入回调仍由13项测试覆盖）。入口UI/战斗适配仍待做。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
