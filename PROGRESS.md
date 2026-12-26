@@ -175,6 +175,8 @@
 
 - **真实战斗采集结果已能组装并驱动NightmareService结算**：NightmareRun.allocate_offer_exp按floor份额+顺次余数；Recorder.settlement_arguments只读组织漏怪/Boss flags、exp_tower、next池/gift；Service.finish_from_recorder真实夹具验证普通漏1→业务failed/dp10→9/score+1/金币入账/next池55/gift待得未提前。recorder/run framework/service/architecture PASS。仍缺真实塔位到存档映射(夹具exp_applied0)、陷阱spend采集、入口启动/状态回写；未冒称可玩。
 
+- **真实塔→噩梦局镜像打通份额入账**：Recorder.capture_towers以%x_y键读TowerData.tower_id/current_level/exp；Service.sync_towers_from_recorder镜像或更新本地局塔。真实战斗夹具验证offer7→漏普通1→finish_from_recorder：exp_applied7、镜像塔exp原值+7、真实tower.exp仍0（只读不改runtime），dp10→9/score+1/金币/gift预告规则同时成立。recorder/service/architecture PASS。仍缺回写真实塔/战斗启用及关闭、spend陷阱等。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
