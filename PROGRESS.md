@@ -113,6 +113,8 @@
 
 - **挑战规则开始从只读目录进入实际行为**：读原版Monster.invasion/GameMap/Wave/Tools源码确认后，battle_spawn噩梦漏怪不再硬编码3/1，改由ChallengeConfigCatalog.trespass_loss读线上trespass_boss=3/trespass_wolf=1；non-nightmare主线不受影响。新增dream_mixture_cost复现ToolsPanelFun.getMixGemGold：base100+min(n,19)*100，0→100、1→200、19/99封顶2000、负数按0；目前仅数据helper回归，未冒称接通梦境合成UI。challenge_config_catalog_check扩2项共16 PASS，nightmare_exp_check/architecture通过。完整关键清单加入后从头重跑：**166通过／0失败／共166，ERROR行0**。
 
+- **修正随机Boss漏过时只扣1点的错误**：接trespass_boss后发现旧nightmare逻辑用EnemyStats.is_formal_boss(pop>=100)判Boss，但原版Monster.isBoss直接取monsterData.isBoss，项目EnemyCatalog注释明确is_boss=true含正式+随机共101只，正式pop>=100仅80只；随机Boss因此被误当普通狼扣1而不是3。battle_spawn现改用enemy.is_boss()交给ChallengeConfigCatalog.trespass_loss。nightmare_exp_check新增随机Boss实例，实扣3点通过；architecture通过。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
