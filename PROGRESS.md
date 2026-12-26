@@ -171,6 +171,8 @@
 
 - **含噩梦UI/服务/模型的完整172项回归通过**：从头跑完172通过/0失败/共172，日志ERROR行0；确认dream_gold_formula_check、nightmare_run_framework_check、nightmare_service_check、nightmare_status_ui_check及全部既有功能通过。
 
+- **开始真实战斗→噩梦适配：新增只读回合采集器**：`NightmareBattleRecorder`旁听真实BattleRuntime wave_started/enemy_leaked，记录漏怪wolf_id及enemy.is_boss标记；capture_exp_offers只读塔container中未满级offer>0塔为x_y→offer，不清offer不改战斗；snapshot附空spend由陷阱层以后补。新nightmare_battle_recorder_check在真实噩梦战斗夹具PASS、architecture PASS，加入清单共173项（本轮未全量）。仍只采集未接服务/未映射塔位到存档/下一池发奖。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
