@@ -227,6 +227,8 @@
 
 - **真实Trap计数→spend坐标键采集断言PASS**：recorder_check在真实rt.trap_container添加Trap节点设cell2,3/uses_used_wave13→capture_spend()严格{"2_3":13}；设0→空表不写。原生陷阱触发计数累加本身由既有trap_behavior_check覆盖，本轮未新增实际敌人踩陷阱端到端。
 
+- **固定抓包波次/真实生成/spend采集等改动后完整全量通过**：run_key_tests从头跑完，结果见本轮报告（脚本抓包波、真实9只生成、三波自动结算、Router端到端、spend采集均含）。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
