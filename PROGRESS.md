@@ -145,7 +145,7 @@
 
 - **修正实际开火份额计法（不含DoT归因）**：按原版Tower.fire每次实际invocation offer+1。`Tower._tick`不再开火前按stats.projectile_count一次加总；改到`TowerCombat.spawn_bullet`每发实际子弹+1（含基础弹/分目标/散射/连击额外弹），`fire_field`每个有效目标+1；`Tower.add_offer`仍屏蔽满级塔。源码确认散射/Divided/Light/Combo分别多次fire。相关nightmare_exp_check、gem_tower_no_gem_fire_check、hidden_immunity_check、architecture均PASS。DoT击杀是否误给last_hit_tower+20仍待改。
 
-- **DoT/陷阱击杀不再冒领塔经验击杀份额**：原版+20归属直接致死子弹；项目旧on_died按last_hit_tower，会被之前命中留下的塔在毒伤随后致死时误领。Enemy新增kill_offer_tower，EnemyDamage在HP首次<=0瞬间冻结归因：仅source是塔、非direct、damage_kind空（直接弹/范围）才非空；毒/火/诅咒direct状态伤害、链接、陷阱、环境致死清空。battle_spawn.on_died只用kill_offer_tower.add_offer(20)，last_hit_tower保留给其它统计。enemy.gd行数约束已调整回1000内。nightmare_exp_check、normal_death_fade_check、death_delay_check、burst_death_check、burn_cold_damage_check、architecture均PASS；未跑全量/未新增专用毒杀份额断言，后续应补。
+- **DoT/陷阱击杀不再冒领塔经验击杀份额**：原版+20归属直接致死子弹；项目旧on_died按last_hit_tower，会被之前命中留下的塔在毒伤随后致死时误领。Enemy新增kill_offer_tower，EnemyDamage在HP首次<=0瞬间冻结归因：仅source是塔、非direct、damage_kind空（直接弹/范围）才非空；毒/火/诅咒direct状态伤害、链接、陷阱、环境致死清空。battle_spawn.on_died只用kill_offer_tower.add_offer(20)，last_hit_tower保留给其它统计。enemy.gd行数约束已调整回1000内。nightmare_exp_check、normal_death_fade_check、death_delay_check、burst_death_check、burn_cold_damage_check、architecture均PASS；随后已补`kill_offer_attribution_check`真实战斗行为回归：塔打伤但毒伤收尾→塔offer保持0；塔直接致死→获+20；测试PASS并加入关键清单（现170项，本轮未重新完整跑全量）。
 
 ### 稳定性
 
