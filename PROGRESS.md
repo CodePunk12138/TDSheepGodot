@@ -209,6 +209,8 @@
 
 - **从最终103回包提取噩梦真实下一波序列，供替换主线波次生成**：新增`data/dream_offline_m2a_observed_waves.json`，after_score→next_wolfs_type/key/data/gift共102个观测（score6..109缺断连90/100，score0..5开局前未知；例score9下一波boss20 10只，score10→wolf1 9只，score109→Boss key10 12只）。离线参考数据不是服务端生成公式，尚未接入运行波次生成。
 
+- **新增噩梦波次资料源NightmareWaveCatalog**：读取最终抓包观测after_score→下一波type/key/data，真实例score8→wolf9十只、score9→boss10十二只、score109→boss10循环十二只；缺采score90/开局前分数明确回退wiki默认近似并标source，未知地图空。新nightmare_wave_catalog_check PASS并加清单共177项；architecture PASS，仅数据源尚未接到BattleWaves生成。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
