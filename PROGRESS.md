@@ -149,6 +149,8 @@
 
 - **被动抓包扩展至47轮，金币公式复核并修正Boss高段人口**：新快照`data/dream_live_capture_20261226_2008/`（316事件/47组pk；含后续塔建造/镶嵌等新动作原始记录）。用干净无动作轮核对金币模型：32轮中31轮吻合，仅Boss50(score50)实测+159而预测175；wiki默认m2A popu[50]=19，按17预测159精确。已在nightmare_gold_prediction对m2A Boss键采用实测校准人口17（Boss10/20/50均验证），dream_gold_formula_check加Boss50案例通过、nightmare_run_framework_check通过；待以后真实Boss高段样本继续验证30/40/60等。全量170本轮被启动但长时间停在前段，已终止不报全量成功。
 
+- **噩梦框架/份额归因修正后完整全量通过**：重启完整关键清单从头跑完，170通过/0失败/共170，日志ERROR行0。覆盖NightmareRun框架、真实金币公式16案例（含Boss50校准）、实际fire份额与毒杀归因、DoT死亡及既有功能。此前一次全量停滞已终止，不算通过；本次为完整重跑实测结果。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
