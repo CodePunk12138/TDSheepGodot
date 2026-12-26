@@ -117,6 +117,8 @@
 
 - **梦境排行名次→六档奖励展示映射**：按原版DreamListAwardPanelFun.check_whichSpace与线上dsort["1","2","3","4-10","11-20","21-30"]，ChallengeConfigCatalog新增dream_rank_tier/gift_for_rank：第1名→档0，第2→1，第3→2，4..10→3，11..20→4，21..30→5，0/31未入榜→-1且Bundle null。实测m0G第21名→第6档(hei1×3+dalic×2)。challenge_config_catalog_check扩2项共18 PASS；仅排名奖励只读展示映射，不是手动领取，也未伪造本地排行榜。完整关键清单加入该扩充后从头重跑：166通过/0失败/共166，日志ERROR行0。
 
+- **一次受控梦境开局采样完成并入库**：用户明确授权一次免费采样；另一会话先只读确认dmap_free0/dmid null，再仅对本周开放且已通过的m2A调用一次user.get_dmap（空default_properties，HTTP200/rc0/574B），随即且仅一次dmap.set_dmap_status(status7,m2A)放弃退出。脱敏证据入`data/dream_sample_20261226/`。真实开局：gold4000（与init_properties一致）、dp10（与项目NIGHTMARE_POINTS_MAX=10一致）、exp1018（来源未知）、killed_sum0、mix_gem0、status1、buildings{}、properties={gem,card}（内层计数/ wolfs子树未保留，脚本缺口，不补采）；退出后dmid null、dmap_free由0变1，card.rmbbt19未消耗、其他采样库存未变。未调用pk_wolfs/建设/合成/购买/领取。回合dp/exp公式仍缺，不冒称挑战可玩。新增证据文件已检查无凭据。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
