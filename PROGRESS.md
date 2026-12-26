@@ -97,7 +97,7 @@
 
 - **签到连续天数补漏签重置**：原DailyService跨天只清claimed，却保留旧streak，玩家漏签多天后仍继续累加，不符合“连续签到”。现_refresh用真正领取日last_claim_date与今天UTC日差：gap>1把streak归零；次日仅打开界面不领（gap=1）不会提前清零，连续领取保持+1，断签后重新从1开始。daily_service_check扩充这些断言并通过，daily_reward_config/daily_signin_ui/profile_restore/architecture通过。完整关键清单从头重跑：**165通过／0失败／共165，ERROR行0**。
 
-- **签到奖励显示本地化名称**：DailyRewardCatalog标签不再直接显示lan1/rmbbt等内部ID；宝石走GemCatalog.display_name、卡片/物品走ItemCatalog.display_name，缺名称表时安全回退ID。daily_signin_ui_check实际结果由“lan1×1”变为“魔铲×1”且全部通过；daily_reward_config_check通过。
+- **签到奖励显示本地化名称**：DailyRewardCatalog标签不再直接显示lan1/rmbbt等内部ID；宝石走GemCatalog.display_name、卡片/物品走ItemCatalog.display_name，缺名称表时安全回退ID。daily_signin_ui_check实际结果由“lan1×1”变为“魔铲×1”且全部通过；daily_reward_config_check通过。完整关键清单加入后从头重跑：165通过/0失败/共165，日志ERROR行0。
 
 ### 稳定性
 
