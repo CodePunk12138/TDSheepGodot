@@ -119,6 +119,8 @@
 
 - **一次受控梦境开局采样完成并入库**：用户明确授权一次免费采样；另一会话先只读确认dmap_free0/dmid null，再仅对本周开放且已通过的m2A调用一次user.get_dmap（空default_properties，HTTP200/rc0/574B），随即且仅一次dmap.set_dmap_status(status7,m2A)放弃退出。脱敏证据入`data/dream_sample_20261226/`。真实开局：gold4000（与init_properties一致）、dp10（与项目NIGHTMARE_POINTS_MAX=10一致）、exp1018（来源未知）、killed_sum0、mix_gem0、status1、buildings{}、properties={gem,card}（内层计数/ wolfs子树未保留，脚本缺口，不补采）；退出后dmid null、dmap_free由0变1，card.rmbbt19未消耗、其他采样库存未变。未调用pk_wolfs/建设/合成/购买/领取。回合dp/exp公式仍缺，不冒称挑战可玩。新增证据文件已检查无凭据。
 
+- **真实开局样本固定为回归，防证据漂移**：新增`dream_sample_consistency_check` 7 PASS，读取脱敏样本交叉断言rc0/m2A、gold4000=initial_bundle.gold、dp10=项目NIGHTMARE_POINTS_MAX、properties仅gem/card与Bundle非空类别、killed_sum0/mix_gem0/status1/buildings空、dmid null→m2A→null/dmap_free0→1/rmbbt19未扣/mc未变、明确标记mc3/六色4级宝石内层未确认不虚报。仅核对数据，不新增线上请求。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
