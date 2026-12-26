@@ -121,6 +121,8 @@
 
 - **真实开局样本固定为回归，防证据漂移**：新增`dream_sample_consistency_check` 7 PASS，读取脱敏样本交叉断言rc0/m2A、gold4000=initial_bundle.gold、dp10=项目NIGHTMARE_POINTS_MAX、properties仅gem/card与Bundle非空类别、killed_sum0/mix_gem0/status1/buildings空、dmid null→m2A→null/dmap_free0→1/rmbbt19未扣/mc未变、明确标记mc3/六色4级宝石内层未确认不虚报。仅核对数据，不新增线上请求。完整关键清单加入该专项后从头重跑：167通过/0失败/共167，日志ERROR行0。
 
+- **公开资料核对噩梦规则（源头仍为源码/实测优先）**：读取用户指定wiki的公开SPA包`10-modes`及社区攻略，记录`docs/dream_community_rules_20261226.md`。补充：美梦点初始10、完胜Boss全清恢复1至上限10、归零结束、未开噩梦箱自动转现实；塔经验每发子弹/光塔每目标+1、击杀+20、满级塔份额清零；噩梦无苦工/无建造时间、战斗中可建可移动不能卖、塔用打狼经验；当前玩家指南称排行奖励已取消只余宝箱，与旧dmap_gifts静态配置需区分。发现项目offer只在开火时加stats.projectile_count，未必等于逐发+实际散射/额外弹/光塔多目标命中，列为下一项源码核对候选，本轮未改。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
