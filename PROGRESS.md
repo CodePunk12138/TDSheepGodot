@@ -105,6 +105,8 @@
 
 - **挑战配置目录扩到解锁链并纠正报告数字**：ChallengeConfigCatalog新增umaps_pass_by47项、maps_order实际46项（前后报告/入库说明曾笼统写47，已用原始JSON核实并更正README/问题清单）、前置列表/要求分数/显示名剥离前缀/dangling前置检查。样本m2Bw4前置m2B、pass_score700、枫威瀑布；47条所有pass_by引用均存在，无悬空边。`challenge_config_catalog_check`从8项扩至11项PASS，architecture PASS。仍是只读目录，未把这些解锁规则接到主线解锁或挑战入口。 首次全量出现audio_config_check重开音乐位置仍为0的调度型假失败（Dummy音频线程在负载下未在固定80ms内更新seek位置）；改为最多2秒轮询等待位置反映seek，产品恢复逻辑未弱化。复跑完整清单：**166通过／0失败／共166，ERROR行0**。
 
+- **签到9档全部经过实际RewardApplier分发测试**：此前专项只验Bundle构成和随机领取中的一个档；新增ProbeTarget，对9档逐一调用RewardApplier.apply并逐项比较金币/宝石/物品结果与Bundle一致。daily_reward_config_check扩至7 PASS；覆盖所有类别，不再只靠被抽中的单档入账。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
