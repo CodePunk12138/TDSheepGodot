@@ -201,6 +201,8 @@
 
 - **自动托管真实场景钩子合入后完整175项全量通过**：从头运行175通过/0失败/共175，日志ERROR行0；新增nightmare_managed_scene_check与recorder/status_service/run框架/金币/归因全部通过。上一轮独立专项的exit resource告警在本次全量汇总未出现，不再复现或计ERROR；仍继续关注专项退出清理。真实Router按钮跳转整链与多波连续自动尚未验证，不冒称完整可玩。
 
+- **真实受管TowerDefenseGame场景跑通连续三波与dp耗尽失败**：自动attach/离线池1018→真实建塔wave1普通漏1获1018、offer0、dp9/score1/next1048；同一塔wave2成功再+1048=2066、next1078、dp9、只一次新结算；设dp1后wave3漏1→dp0、塔再+1078并清offer、runtime last_outcome.victory=false真实失败结束而非主线胜利。7项PASS/exit0/此轮无资源告警。仍夹具直调on_wave_cleared非玩家实际三波，spend/自动节奏/UI全链待验。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
