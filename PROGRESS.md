@@ -163,6 +163,8 @@
 
 - **噩梦结束局只结算未开噩梦箱**：NightmareService.pending_finished_boxes()仅对已结束局从properties.card取baoxiang_*产出RewardBundle，不带出魔铲/宝石/机关/已开箱；只生成包不清局，调用方入账成功后才clear_active。服务测试新增A×2+B×1仅两项入包、其他不入包且局仍保留断言；service/status_ui/architecture PASS。实际RewardApplier写现实库存与UI确认尚未接。
 
+- **噩梦结束确认接入真实奖励：未开箱从UI带回现实背包**：NightmareService.claim_finished_boxes用RewardApplier.apply到LegacyRewardTarget只发pending box bundle，成功后clear_active。NightmareStatusOverlay对结束且有未开箱局显示“结算并带回未开启噩梦宝箱”，点击flush并提示物品×数量。nightmare_status_ui_check真实大本营点击：baoxiang_A+2/B+1入现实库存、mc/宝石不入、成功入账才清局禁用按钮；测试恢复flush原库存。service/status_ui PASS。仍未接实际战斗产出。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
