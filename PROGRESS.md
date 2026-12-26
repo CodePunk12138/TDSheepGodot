@@ -89,6 +89,8 @@
 
 - **修复“关音乐开战，再打开音乐无声”**：play_music原先在music_enabled=false时先return，MusicPlayer尚未创建但current_music_id已记下；之后点开音乐_apply_bus_state因player==null无法恢复。现关闭时仍创建MusicPlayer、装载并记住当前fight曲但不play；点开即play该曲。audio_config_check新增2项现24 PASS（关闭首次请求fight002→仅记住/不播→打开后playing且current=fight002）。含结束音乐三层保护与关音乐开局恢复的全量163项从头通过：163通过/0失败/共163，ERROR行0。
 
+- **线上服务器查证回执与脱敏配置入库**：已给具备浏览器通讯抓取能力的另一个会话发任务并读取结果（原始目录 `D:\desktop\tds_raw\server_probe_5dcb`，只取游戏公开/全局规则，不含凭据）。复核38个音效/音乐常量：36个线上200，仅crit、beatBack（含小写）404；这六个未被导出业务引用的常量（含burn/cold/poison/teleport）确认没有playSound/预加载引用；脚本真正使用的战斗曲只有fight001/004/005/010/011/012，与已还原映射一致。另取得授权只读的签到/活动/挑战配置全局子集，并脱敏复制到`data/server_20261226/`：everyday_gift9档权重、active_dmaps17张、umaps解除链47图、pass_map_gift46项、level_up_gift51项、dmap 17张/11规则/16难度段等。旧缓存与新抓配置一致；未包含账号数据。签到界面/权重发奖和挑战玩法尚未因此自动完成，仅完成数据核实与入库。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
