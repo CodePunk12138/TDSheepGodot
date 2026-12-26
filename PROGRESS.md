@@ -129,7 +129,7 @@
 
 - **真实游玩6波脱敏抓包入库，经验结算首次实证**：用户授权被动抓取的真实通讯19:11快照（70事件/6组pk_wolfs/7次upgrade；zip及脱敏事件）入`data/dream_live_capture_20261226_1911/`，笔记`docs/dream_live_capture_20261226_1911.md`。6/6 sign success、spend{}、dp10→10、killed_sum5→11；exp是下一波总池：sum(exp_tower)==本轮before.exp且回包after.exp==下轮总池；每塔无升级+份额，有升级先扣旧级expMax再加份额6/6吻合（4_0 Lv7 exp812升8扣491＋份额572→893等）。Boss k10礼物baoxiang_A=1在完胜后进properties；wolfs给下一波，prev_wolfs刚打key。升级回包data{}，金币波奖用fresh build_cost推算约138/146/160/151/112/119属推导非实测公式。仍缺漏怪/失败dp、非空spend、Boss回点（dp满10未观察）、下一波exp池与金币精确公式；被动抓包继续，未改用户代理/游戏，不宣称完整公式已得。
 
-- **真实漏怪失败与战斗造墙样本确认规则**：冻结19:18 88事件/7组pk入`data/dream_live_capture_20261226_1918/`，笔记`docs/dream_live_capture_20261226_1918.md`。玩家故意漏2只weisuol：请求sign failed、failed_num2、failed_wolfs两只、spend{}、exp_tower总1320；回包rc0 dp10→8（普通各扣1），killed_sum11→12（失败也计波），status1继续给下一波wolf3。失败波仍完整分经验：4_0已升Lv13先扣1149再+816→1067；8_3 2070+504→2574；exp1320→1335下一池。wall9_5先remove data:true再create qiang wall data:{}；回包仍保留该墙。源码确认Wall梦中移除不退款、新建按buildCost扣10，Tower战斗中sendSell被拦截→墙可拆不等于塔可卖。由升级172+新墙10推算R7波次金币约115（自动报告105漏算墙费，已笔记纠正），仍推导待直接前后快照。properties不变；下一波gift card.mc1尚未入账，失败样本验证gift随下一波待得而非立刻发。
+- **真实漏怪失败与战斗造墙样本确认规则**：冻结19:18 88事件/7组pk入`data/dream_live_capture_20261226_1918/`，笔记`docs/dream_live_capture_20261226_1918.md`。玩家故意漏2只weisuol：请求sign failed、failed_num2、failed_wolfs两只、spend{}、exp_tower总1320；回包rc0 dp10→8（普通各扣1），killed_sum11→12（失败也计波），status1继续给下一波wolf3。失败波仍完整分经验：4_0已升Lv13先扣1149再+816→1067；8_3 2070+504→2574；exp1320→1335下一池。wall9_5先remove data:true再create qiang wall data:{}；回包仍保留该墙。用户澄清：拆9_5发生在点击开始前，重建发生在战斗中→本样本只实证战前拆墙/战中建墙，未实证战中拆墙或卖塔。源码Wall.sendSell无战斗拦截且梦中不退款（仍待实机验证）、Tower.sendSell有战斗拦截；新建wall按buildCost扣10。由升级172+新墙10推算R7波次金币约115（自动报告105漏算墙费，已笔记纠正），仍推导待直接前后快照。properties不变；下一波gift card.mc1尚未入账，失败样本验证gift随下一波待得而非立刻发。
 
 ### 稳定性
 
