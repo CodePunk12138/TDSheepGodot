@@ -187,6 +187,8 @@
 
 - **噩梦受管战斗会话第一版落地**：新增NightmareBattleSession.attach(runtime)仅活动run有效时持有同一run+已绑定recorder并镜像已有塔；settle_round仅在同run仍活动时委派服务结算回写清offer；detach失效拒绝。真实战斗夹具覆盖无局拒绝/同对象/扣点经验回写/失效，recorder PASS。仍显式调用，未自动挂BattleWaves/启动UI，旧distribute未切换。
 
+- **为离线自动测试提供透明m2A经验池/gift重放表**：新增`NightmareOfflineSchedule`+`data/dream_offline_m2a_exp_pools.json`，从最终103回包记录各killed_sum后exp及非空下一波gift，score0经验池取实测1018；gift是样本序列确定性重放不是概率模型，缺分插值/缺gift空，其他地图返回0不混用。新nightmare_offline_schedule_check PASS并加入清单174项。仍仅显式离线工具，未冒称原服务公式，未自动切入战斗/默认生效。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
