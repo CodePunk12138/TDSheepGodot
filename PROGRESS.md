@@ -229,6 +229,8 @@
 
 - **固定抓包波次/真实生成/spend采集等改动后完整全量通过**：run_key_tests从头跑完，结果见本轮报告（脚本抓包波、真实9只生成、三波自动结算、Router端到端、spend采集均含）。
 
+- **首次真实自然清波端到端通过**：新nightmare_natural_clear_check真实场景自动attach建塔、start_normal_wave生成9只固定序列Enemy、验证wave_remaining=9；逐只由真实Tower来源伤害击杀，等待真实死亡生命周期，不直接调on_wave_cleared。自然remaining归零触发唯一受管结算：run score1、dp10（全清不漏应保持10）、next1048，真实tower.exp1018/offer0正确，无双结算。6项PASS exit0（本轮最终无资源告警）。仍属单波普通实际死亡，不含Boss实战、真实塔全自动攻击过程、梦境数值倍率；已加入清单178，未重跑全量。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
