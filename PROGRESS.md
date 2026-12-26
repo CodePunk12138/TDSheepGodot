@@ -109,6 +109,8 @@
 
 - **挑战/活动奖励转为可入账Bundle**：ChallengeConfigCatalog新增gift_bundle(map,tier)读取17张活动图dmap_gifts；102个档全部生成非空RewardBundle，gem进gems、card/snarp进items。实测m0G第1档：hei4×3、ybb×1、dalic×5、lqxfj×1；越界档返回null。新增initial_bundle解析dm_opt_cfg.init_properties：初始金币4000、mc×3及六类4级宝石。challenge_config_catalog_check由11项扩至14项PASS。仍未真正发放这些奖励或生成可玩挑战/活动界面。完整关键清单加入该扩充后从头运行：166通过/0失败/共166，日志ERROR行0。
 
+- **梦境/挑战追加只读查证并纠正数据语义**：另一会话报告已读并入`data/server_20261226/dream_readonly_20261226/`（无凭据）。确认开局user.get_dmap→dmap.pk_wolfs→dp<=0结束；退出set_dmap_status；免费标记dmap_free/rmbbt门票；dmap_gifts是名次6档展示、客户端无领取按钮；真实周轮换来自get_dmap_top每图周四04:00Z起7天，active_dmaps大窗口双套时间需区分。纠正ChallengeConfigCatalog.difficulty_multiplier：原版Wave.difficultRate索引是地图score/killed_sum，不是狼等级，仅改参数语义/文档，区间结果测试仍11+3=14 PASS。报告列出需用户决定的实现设计（周轮换基准、门票消耗、本地服务端推断字段）；真实会改状态的开局/交波请求未调用，本轮没有假装挑战可玩或发放奖励。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
