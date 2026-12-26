@@ -111,6 +111,8 @@
 
 - **梦境/挑战追加只读查证并纠正数据语义**：另一会话报告已读并入`data/server_20261226/dream_readonly_20261226/`（无凭据）。确认开局user.get_dmap→dmap.pk_wolfs→dp<=0结束；退出set_dmap_status；免费标记dmap_free/rmbbt门票；dmap_gifts是名次6档展示、客户端无领取按钮；真实周轮换来自get_dmap_top每图周四04:00Z起7天，active_dmaps大窗口双套时间需区分。纠正ChallengeConfigCatalog.difficulty_multiplier：原版Wave.difficultRate索引是地图score/killed_sum，不是狼等级，仅改参数语义/文档，区间结果测试仍11+3=14 PASS。报告列出需用户决定的实现设计（周轮换基准、门票消耗、本地服务端推断字段）；真实会改状态的开局/交波请求未调用，本轮没有假装挑战可玩或发放奖励。
 
+- **挑战规则开始从只读目录进入实际行为**：读原版Monster.invasion/GameMap/Wave/Tools源码确认后，battle_spawn噩梦漏怪不再硬编码3/1，改由ChallengeConfigCatalog.trespass_loss读线上trespass_boss=3/trespass_wolf=1；non-nightmare主线不受影响。新增dream_mixture_cost复现ToolsPanelFun.getMixGemGold：base100+min(n,19)*100，0→100、1→200、19/99封顶2000、负数按0；目前仅数据helper回归，未冒称接通梦境合成UI。challenge_config_catalog_check扩2项共16 PASS，nightmare_exp_check/architecture通过。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
