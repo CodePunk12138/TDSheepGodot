@@ -199,6 +199,8 @@
 
 - **真实TowerDefenseGame场景自动托管与新塔补镜像跑通**：activity service局+start_nightmare(spawn_m2A)→真实场景_ready自动attach并离线池1018；开局后建塔→rt.waves.on_wave_cleared自动走唯一钩子（结算前sync新塔）→真实exp1018/offer0、run dp9/score1/next1048、镜像exp1018；5项PASS。独立退出有2 resources still in use告警，不改写为全量零ERROR；Router按钮整链仍待真实验证。
 
+- **自动托管真实场景钩子合入后完整175项全量通过**：从头运行175通过/0失败/共175，日志ERROR行0；新增nightmare_managed_scene_check与recorder/status_service/run框架/金币/归因全部通过。上一轮独立专项的exit resource告警在本次全量汇总未出现，不再复现或计ERROR；仍继续关注专项退出清理。真实Router按钮跳转整链与多波连续自动尚未验证，不冒称完整可玩。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
