@@ -223,6 +223,8 @@
 
 - **固定抓包序列9只真实Enemy全部出生并按序验证**：managed_scene_check在rt.start_normal_wave首拍后按真实_spawn_beat推进（清wave_wait步），rt.enemy_container实际9个Enemy节点wolf_id序列与抓包固定序列完全一致；后续三波自动托管回归全过。当前10项PASS/exit0。仍为手动推进真实刷怪节拍+手动漏怪回调，不等于玩家真实攻击击杀/自然清波或已核对血量倍率。
 
+- **噩梦spend开始读取真实陷阱本回合使用次数**：Recorder.capture_spend遍历runtime.trap_container的Trap.uses_used_wave>0按%x_y→次数；settlement_arguments/会话offline在未显式提供spend时用该真实采集，否则传参优先。managed_scene/architecture PASS仅代码编译与回归；尚未搭建真实触发陷阱用例验证spend与抓包一致，不冒称已实测。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
