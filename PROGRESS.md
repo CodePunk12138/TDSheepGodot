@@ -85,6 +85,8 @@
 
 - **补交四音效与整批fight曲目**：用户从gameUI/dynamic取得burn/cold/poison/teleport四个缺失源及fight002..012；已导入至assets/audio/game_sound（共41文件）。配置校验现41 AudioStream有效=29 SFX+12循环Music；missing只剩crit、beatBack（原名beatBack与脚本小写beatback上游都无文件）。四个新音效的导出ActionScript只有GlobalString常量，完整40处playSound均为其它常量，未见这四者调用点，因此只做配置/可播放，不编造战斗绑定。发现并还原原版GameMap.getMusicName映射：m2B/m0A→fight010，m4A/m3/m0B→fight005，m4B/m5/m6→fight004，m7/m8A/m8B/m8C/m0C/m0E→fight011，m9A/m9B/m9C/m10/m11/m0D/m0F→fight012，其余fight001；BattleSceneRoot按当前关卡地图选曲并停自身曲目。fight002/003/006/007/008/009已可播放但导出代码未引用，未自动分配。随后按用户指出“fight音乐只应在战斗时播”和源码复核纠正时机：原版MapTimer.startTimer只在GameMap.startFight（真正迎战）启动，endFight立刻stopTimer。初版误在进入战斗场景就播且到离场才停。现备战建造阶段静音，首次start_wave成功才按地图开始对应fight曲，后续波次不重启同曲，胜利/失败及离场都停止。audio_config_check扩至22 PASS（含41源、12曲可循环、映射断言、清理手工测试曲后进入m2B预备静音、实际start_wave才播fight010、离开停止）。另复核crit/beatBack：全部导出AS仅GlobalString声明，40处playSound全无引用，MapTimer.loadSound预载列表也无二者；上游原名/小写404，证据指向未使用的残留常量，保留missing不伪造。完整关键清单从头运行：**163通过／0失败／共163，ERROR行0**。战斗音乐时机纠正并稳定清空m2B测试存档后再次从头全量确认：163通过/0失败/共163，ERROR行0。
 
+- **修复战斗结束音乐未自动停止**：复核原版MapTimer.stopTimer由GameMap.endFight最前调用。项目虽在BattleResult.on_victory/on_defeat调用stop_music，但用户实际仍遇到结束不停；不再只依赖结果方法某一条路径。现在BattleSceneRoot连接battle_runtime.events.level_ended，一广播立即stop_music；_process兜底发现phase ENDED且仍播本场track也立即stop；保留结果方法显式停止。`clear_reward_check`新增真实验证：通关前强行play当前地图track并确认playing，然后result.on_victory后断言current_music_id空且AudioManager.music_player().playing=false——PASS；audio_config_check22 PASS、architecture PASS。此次加固前全量163已通过，加固后直接相关专项通过。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
