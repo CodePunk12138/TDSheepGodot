@@ -127,6 +127,8 @@
 
 - **收集wiki Dream Maps刷怪参考并从源码确认塔经验分配**：从用户给的公开SPA资源和静态bundle提取内置15图数据到`data/wiki_dream_maps_20261226/`：原始dream_waves JSON、配置旧样本、可读MD、285行CSV；注记普通波wolf1..9按波数个位循环、Boss每10波按((n-10)%100)+10在10..100循环、popu同索引；该wiki默认数据旧于fresh（缺m0H/m8B、旧初始1级精华/旧hardness段），只作大概刷怪参考不覆盖线上真值。原版GameMap.getExpLib/Tower.fire/Monster.injured源码查清：每次有效fire调用offer+1（含散射/Divided/Light每目标/Combo额外弹），直接致死bullet.srcTower.offer+20，满级塔不分母；floor份额后余数按塔顺序逐1分配；梦境towersExp来自服务端开局/回合响应而非客户端kill自增。记录到docs/dream_rules_reference_20261226.md，发现项目现按projectile_count一次加份额、kill用last_hit_tower可能含DoT的偏差待改。
 
+- **真实游玩6波脱敏抓包入库，经验结算首次实证**：用户授权被动抓取的真实通讯19:11快照（70事件/6组pk_wolfs/7次upgrade；zip及脱敏事件）入`data/dream_live_capture_20261226_1911/`，笔记`docs/dream_live_capture_20261226_1911.md`。6/6 sign success、spend{}、dp10→10、killed_sum5→11；exp是下一波总池：sum(exp_tower)==本轮before.exp且回包after.exp==下轮总池；每塔无升级+份额，有升级先扣旧级expMax再加份额6/6吻合（4_0 Lv7 exp812升8扣491＋份额572→893等）。Boss k10礼物baoxiang_A=1在完胜后进properties；wolfs给下一波，prev_wolfs刚打key。升级回包data{}，金币波奖用fresh build_cost推算约138/146/160/151/112/119属推导非实测公式。仍缺漏怪/失败dp、非空spend、Boss回点（dp满10未观察）、下一波exp池与金币精确公式；被动抓包继续，未改用户代理/游戏，不宣称完整公式已得。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
