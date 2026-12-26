@@ -213,6 +213,8 @@
 
 - **真实观测波次可构建固定有序WaveEntry**：WaveEntry新增scripted_enemy_ids，BattleWaves.compose_wave在该列表非空时按服务端观测顺序逐个EnemyData映射，不再主线权重抽取；NightmareWaveCatalog.build_wave_entry把score9→Boss10的12只真实列表构建为Boss WaveEntry(count12/order完整/唯一类型与等权备用池)；缺采score90回退wiki仍可构建。interval=3秒为显式离线近似，未逐帧核对实抓时机。catalog/architecture PASS；尚未拿这些Entry替换实际on_wave_requested开波。
 
+- **受管噩梦开波入口切到真实观测固定序列**：BattleRuntime.start_normal_wave与BattleWaves.on_wave_requested在受管offline_test_mode下优先NightmareWaveCatalog.build_wave_entry(m2A,run.score)提交固定有序WaveEntry，不再用主线normal_wave_entry/权重池；旧普通流程未动。architecture、wave_logic_check、managed_scene_check均PASS；尚未新增真实start_normal_wave后的逐个生成断言，仍须实际验证敌人顺序/数量/难度倍率与Boss行为。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
