@@ -177,6 +177,8 @@
 
 - **真实塔→噩梦局镜像打通份额入账**：Recorder.capture_towers以%x_y键读TowerData.tower_id/current_level/exp；Service.sync_towers_from_recorder镜像或更新本地局塔。真实战斗夹具验证offer7→漏普通1→finish_from_recorder：exp_applied7、镜像塔exp原值+7、真实tower.exp仍0（只读不改runtime），dp10→9/score+1/金币/gift预告规则同时成立。recorder/service/architecture PASS。仍缺回写真实塔/战斗启用及关闭、spend陷阱等。
 
+- **噩梦结算结果可显式回写真实Tower等级经验**：Recorder.write_towers_back/Service.write_towers_back_from_recorder按同x_y且同bid写lev/exp。夹具：镜像塔exp原值→服务结算+7→显式回写后真实tower.exp原值+7且等级一致；否则真实塔保持未改。recorder PASS。明确尚未自动启用/须避免旧distribute_tower_exp重复分配，offer清零与整场生命周期未接。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
