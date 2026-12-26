@@ -221,6 +221,8 @@
 
 - **真实受管开波首个Enemy节点出生验证**：managed_scene_check在start_normal_wave首拍后读真实enemy_container，有1只Enemy节点（9只序列第一只），其data.wolf_id顺序等于固定抓包序列前缀；再stop重新托管三波回归。现在9项PASS/exit0：从波次组成锁定到真实节点首只出生均符合。尚未等待完整9只生成/实战击杀/自动清波及精确血量时序。
 
+- **固定抓包序列9只真实Enemy全部出生并按序验证**：managed_scene_check在rt.start_normal_wave首拍后按真实_spawn_beat推进（清wave_wait步），rt.enemy_container实际9个Enemy节点wolf_id序列与抓包固定序列完全一致；后续三波自动托管回归全过。当前10项PASS/exit0。仍为手动推进真实刷怪节拍+手动漏怪回调，不等于玩家真实攻击击杀/自然清波或已核对血量倍率。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
