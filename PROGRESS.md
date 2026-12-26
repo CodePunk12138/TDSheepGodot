@@ -169,6 +169,8 @@
 
 - **付费噩梦入口真实库存行为测试通过**：nightmare_service_check暂存原背包并临时+1 rmbbt，free=false且无active经enter_with_inventory真实扣1并创建m2A局；置0时扣票失败返回null且不建白嫖局。测试末尾restore_items(original)+flush，不消耗用户真实库存。service PASS。入口开始与真实库存扣票现均有回归。
 
+- **含噩梦UI/服务/模型的完整172项回归通过**：从头跑完172通过/0失败/共172，日志ERROR行0；确认dream_gold_formula_check、nightmare_run_framework_check、nightmare_service_check、nightmare_status_ui_check及全部既有功能通过。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
