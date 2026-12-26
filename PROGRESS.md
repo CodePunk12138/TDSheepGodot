@@ -125,6 +125,8 @@
 
 - **玩家逐条确认噩梦规则并整理参考**：新增`docs/dream_rules_reference_20261226.md`，保存21条玩家实测口径+用户PDF《萌新噩梦入门读本by.左辙2025.11.20》摘录。确认：每新局10点/4000币；开局另送六色4级精华各1+魔铲3；每周期首次新进免费，主动放弃后再进耗棒棒糖，暂离可免费续；5槽按个数；普通漏1/Boss漏3无其他改动；完胜Boss波=一只都不进恢复1上限10；输波不结束只扣点；放弃后普通物品作废仅未开箱带回；升级耗噩梦币，实测1级波动塔74币/85经验；Boss每10波，完胜才掉箱；每波结束给若干噩梦币+1随机道具；排行奖励官服取消、单机奖励待另行设计。PDF列六档噩梦箱波数区间与内容、份额机制/非直接伤害击杀不计、满级不分、经验5倍饱和说、波数难度系数0.9..15与配置吻合；未实测处标待验证，包括6倍/5倍冲突与能否卖塔冲突。未改运行时公式，避免把自述攻略冒充服务器实证。
 
+- **收集wiki Dream Maps刷怪参考并从源码确认塔经验分配**：从用户给的公开SPA资源和静态bundle提取内置15图数据到`data/wiki_dream_maps_20261226/`：原始dream_waves JSON、配置旧样本、可读MD、285行CSV；注记普通波wolf1..9按波数个位循环、Boss每10波按((n-10)%100)+10在10..100循环、popu同索引；该wiki默认数据旧于fresh（缺m0H/m8B、旧初始1级精华/旧hardness段），只作大概刷怪参考不覆盖线上真值。原版GameMap.getExpLib/Tower.fire/Monster.injured源码查清：每次有效fire调用offer+1（含散射/Divided/Light每目标/Combo额外弹），直接致死bullet.srcTower.offer+20，满级塔不分母；floor份额后余数按塔顺序逐1分配；梦境towersExp来自服务端开局/回合响应而非客户端kill自增。记录到docs/dream_rules_reference_20261226.md，发现项目现按projectile_count一次加份额、kill用last_hit_tower可能含DoT的偏差待改。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
