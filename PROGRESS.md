@@ -161,6 +161,8 @@
 
 - **大本营新增噩梦模式菜单入口（只读状态层）**：≡菜单新增“噩梦模式”，打开NightmareStatusOverlay读取真实NightmareService当前局，显示m2A/美梦点/噩梦币/波数/免费资格，未开或已结束有对应提示，明确标注战斗入口尚在接入；不提前扣票、不假开战，关闭不丢局。新增nightmare_status_ui_check真实场景7项PASS并加入清单（共172项）；本轮未重跑完整全量。
 
+- **噩梦结束局只结算未开噩梦箱**：NightmareService.pending_finished_boxes()仅对已结束局从properties.card取baoxiang_*产出RewardBundle，不带出魔铲/宝石/机关/已开箱；只生成包不清局，调用方入账成功后才clear_active。服务测试新增A×2+B×1仅两项入包、其他不入包且局仍保留断言；service/status_ui/architecture PASS。实际RewardApplier写现实库存与UI确认尚未接。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
