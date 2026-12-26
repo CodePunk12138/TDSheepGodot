@@ -183,6 +183,8 @@
 
 - **噩梦整回合结算新编排入口打通回写闭环**：Service.settle_and_writeback_from_recorder一次完成finish_from_recorder→成功回写真实塔等级/经验/清offer→同步state。真实战斗夹具：塔exp0/offer7、新m2A局镜像→业务failed、服务exp入账7、真实塔exp7/offer0、下一池66、gift/spend透传成立。recorder PASS。仍手工显式入口，尚未挂自动波次事件或停用旧distribute；未重跑全量。
 
+- **噩梦真实采集→镜像→服务→回写全桥完整173项回归通过**：从头跑完173通过/0失败/共173，日志ERROR行0；包含dream_gold_formula_check、nightmare_run_framework_check、kill_offer_attribution_check、nightmare_service_check、nightmare_status_ui_check、nightmare_battle_recorder_check及全部既有测试。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
