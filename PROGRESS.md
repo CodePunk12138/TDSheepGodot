@@ -191,6 +191,8 @@
 
 - **离线重放调度器接成会话显式测试模式**：NightmareBattleSession.offline_test_mode默认false；仅已attach活动m2A新局enable_offline_test_mode才成功并写初始池1018；settle_offline_test_round用本轮run.exp_pool与重放表下一池/gift调真实settle_round，仍显式调用/传spend。未attach启用与结算均拒绝，schedule/architecture PASS。仍未自动挂真实波次。
 
+- **离线重放模式跑通真实战斗夹具整轮端到端**：活动m2A新局attach真实runtime并显式启用离线模式（初始池1018），真实塔exp0/offer7、记录漏普通1，settle_offline_test_round传spend5_1:2；验证failed、唯一塔获整池1018、镜像与真实塔exp1018/offer0、score1、下一池1048、dp10→9。recorder PASS。仍显式手动调用，未自动挂Wave/UI。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
