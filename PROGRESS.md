@@ -143,6 +143,8 @@
 
 - **开始编写噩梦整体本地框架**：新增`NightmareRun`纯内存模型及`nightmare_run_framework_check`：m2A新局10点/4000币/初始mc3+六色4级；按score决定普通或Boss键及popu；黄金适配预测；finish_wave成功/失败入账、普通逐个−1/Boss逐个−3不封顶、失败仍score+1发钱分经验、Boss成功回1封顶10、dp0结束拒结算；gift下一波预告与成功入账；upgrade_tower逐级扣expMax和噩梦币（连续13→16实算583/4491）；整局dict往返。`docs/nightmare_framework_20261226.md`列明：纯模型尚未驱动真实BattleRuntime/未接入口存档，exp池与下一波gift由调用方传入，gift失败不入账是设计假设待样本。专项通过、架构通过；完整关键清单现169项从头重跑：169通过/0失败/共169，ERROR行0。
 
+- **修正实际开火份额计法（不含DoT归因）**：按原版Tower.fire每次实际invocation offer+1。`Tower._tick`不再开火前按stats.projectile_count一次加总；改到`TowerCombat.spawn_bullet`每发实际子弹+1（含基础弹/分目标/散射/连击额外弹），`fire_field`每个有效目标+1；`Tower.add_offer`仍屏蔽满级塔。源码确认散射/Divided/Light/Combo分别多次fire。相关nightmare_exp_check、gem_tower_no_gem_fire_check、hidden_immunity_check、architecture均PASS。DoT击杀是否误给last_hit_tower+20仍待改。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
