@@ -233,6 +233,8 @@
 
 - **自然清波与全桥完整178项回归通过**：run_key_tests从头跑完178通过/0失败/共178，ERROR行0，runner exit0；包含真实tower伤害击杀9只真实Enemy→自然死亡计数→唯一服务结算、真实开波固定序列、三波夹具、Router、spend采集等全部。
 
+- **纠正真实噩梦塔升级经验显示17而非85**：排查用户实测17来自TowerEconomy.exp_requirement provisional round(get_upgrade_cost()/10)，此前只有NightmareRun镜像升级用已验证fresh系数，实际战斗UI没使用。新增Catalog.dream_upgrade_exp_requirement(bid,current_level zero-based)用fresh build_val target=current+2；TowerEconomy.exp_requirement在 nightmare且塔id存在dm_building.tower时返回原版值（bodongta Lv1→2=85等），未知id arrow仍fallback旧估算。nightmare_exp_check用arrow所以仍显示旧3/PASS，真实bodongta UI行为尚需专项覆盖；尚未修复真实升级噩梦币扣除（battle_build仍只扣exp）。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
