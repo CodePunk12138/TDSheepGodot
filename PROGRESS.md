@@ -189,6 +189,8 @@
 
 - **为离线自动测试提供透明m2A经验池/gift重放表**：新增`NightmareOfflineSchedule`+`data/dream_offline_m2a_exp_pools.json`，从最终103回包记录各killed_sum后exp及非空下一波gift，score0经验池取实测1018；gift是样本序列确定性重放不是概率模型，缺分插值/缺gift空，其他地图返回0不混用。新nightmare_offline_schedule_check PASS并加入清单174项。仍仅显式离线工具，未冒称原服务公式，未自动切入战斗/默认生效。
 
+- **离线重放调度器接成会话显式测试模式**：NightmareBattleSession.offline_test_mode默认false；仅已attach活动m2A新局enable_offline_test_mode才成功并写初始池1018；settle_offline_test_round用本轮run.exp_pool与重放表下一池/gift调真实settle_round，仍显式调用/传spend。未attach启用与结算均拒绝，schedule/architecture PASS。仍未自动挂真实波次。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
