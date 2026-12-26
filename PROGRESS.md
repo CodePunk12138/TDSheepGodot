@@ -136,7 +136,6 @@
 
 - **修复“关音乐开战，再打开音乐无声”**：play_music原先在music_enabled=false时先return，MusicPlayer尚未创建但current_music_id已记下；之后点开音乐_apply_bus_state因player==null无法恢复。现关闭时仍创建MusicPlayer、装载并记住当前fight曲但不play；点开即play该曲。audio_config_check新增2项现24 PASS（关闭首次请求fight002→仅记住/不播→打开后playing且current=fight002）。含结束音乐三层保护与关音乐开局恢复的全量163项从头通过：163通过/0失败/共163，ERROR行0。
 
-- **线上服务器查证回执与脱敏配置入库**：已给具备浏览器通讯抓取能力的另一个会话发任务并读取结果（原始目录 `D:\desktop\tds_raw\server_probe_5dcb`，只取游戏公开/全局规则，不含凭据）。复核38个音效/音乐常量：36个线上200，仅crit、beatBack（含小写）404；这六个未被导出业务引用的常量（含burn/cold/poison/teleport）确认没有playSound/预加载引用；脚本真正使用的战斗曲只有fight001/004/005/010/011/012，与已还原映射一致。另取得授权只读的签到/活动/挑战配置全局子集，并脱敏复制到`data/server_20261226/`：everyday_gift9档权重、active_dmaps17张、umaps解除链47图、pass_map_gift46项、level_up_gift51项、dmap 17张/11规则/16难度段等。旧缓存与新抓配置一致；未包含账号数据。签到界面/权重发奖和挑战玩法尚未因此自动完成，仅完成数据核实与入库。
 
 - **签到奖励表开始落地**：新增`DailyRewardCatalog`读取线上核实的`everyday_gift`9档（w和5.2，递增至1.0）：金币[min500,max1000]闭区间；高级宝石5种、3种陷阱、wexp_A、rmbbt、sl1..4、texp_A、mc及初级宝石5种按原表递增w作为累计概率阈值roll。新增`DailyService.claim_daily_reward(rng)`用RewardBundle/RewardApplier实际入账并沿用每天一次、连续天数；明确标注是离线权重近似，不等同原服务器下发的个人hit/miss结果。新增`daily_reward_config_check` 6 PASS（解析/类别/4000次种子分布9档全达/首日领取入账/同日幂等/完整恢复）；daily_service、profile snapshot+restore、inventory、texp及architecture回归通过。签到入口UI/奖励展示仍未做。完整关键清单加入该专项后从头重跑：**164通过／0失败／共164，日志无ERROR行**。
 
@@ -164,9 +163,7 @@
 
 - **梦境排行名次→六档奖励展示映射**：按原版DreamListAwardPanelFun.check_whichSpace与线上dsort["1","2","3","4-10","11-20","21-30"]，ChallengeConfigCatalog新增dream_rank_tier/gift_for_rank：第1名→档0，第2→1，第3→2，4..10→3，11..20→4，21..30→5，0/31未入榜→-1且Bundle null。实测m0G第21名→第6档(hei1×3+dalic×2)。challenge_config_catalog_check扩2项共18 PASS；仅排名奖励只读展示映射，不是手动领取，也未伪造本地排行榜。完整关键清单加入该扩充后从头重跑：166通过/0失败/共166，日志ERROR行0。
 
-- **一次受控梦境开局采样完成并入库**：用户明确授权一次免费采样；另一会话先只读确认dmap_free0/dmid null，再仅对本周开放且已通过的m2A调用一次user.get_dmap（空default_properties，HTTP200/rc0/574B），随即且仅一次dmap.set_dmap_status(status7,m2A)放弃退出。脱敏证据入`data/dream_sample_20261226/`。真实开局：gold4000（与init_properties一致）、dp10（与项目NIGHTMARE_POINTS_MAX=10一致）、exp1018（来源未知）、killed_sum0、mix_gem0、status1、buildings{}、properties={gem,card}（内层计数/ wolfs子树未保留，脚本缺口，不补采）；退出后dmid null、dmap_free由0变1，card.rmbbt19未消耗、其他采样库存未变。未调用pk_wolfs/建设/合成/购买/领取。回合dp/exp公式仍缺，不冒称挑战可玩。新增证据文件已检查无凭据。
 
-- **真实开局样本固定为回归，防证据漂移**：新增`dream_sample_consistency_check` 7 PASS，读取脱敏样本交叉断言rc0/m2A、gold4000=initial_bundle.gold、dp10=项目NIGHTMARE_POINTS_MAX、properties仅gem/card与Bundle非空类别、killed_sum0/mix_gem0/status1/buildings空、dmid null→m2A→null/dmap_free0→1/rmbbt19未扣/mc未变、明确标记mc3/六色4级宝石内层未确认不虚报。仅核对数据，不新增线上请求。完整关键清单加入该专项后从头重跑：167通过/0失败/共167，日志ERROR行0。
 
 - **公开资料核对噩梦规则（源头仍为源码/实测优先）**：读取用户指定wiki的公开SPA包`10-modes`及社区攻略，记录`docs/dream_community_rules_20261226.md`。补充：美梦点初始10、完胜Boss全清恢复1至上限10、归零结束、未开噩梦箱自动转现实；塔经验每发子弹/光塔每目标+1、击杀+20、满级塔份额清零；噩梦无苦工/无建造时间、战斗中可建可移动不能卖、塔用打狼经验；当前玩家指南称排行奖励已取消只余宝箱，与旧dmap_gifts静态配置需区分。发现项目offer只在开火时加stats.projectile_count，未必等于逐发+实际散射/额外弹/光塔多目标命中，列为下一项源码核对候选，本轮未改。
 
@@ -174,15 +171,11 @@
 
 - **收集wiki Dream Maps刷怪参考并从源码确认塔经验分配**：从用户给的公开SPA资源和静态bundle提取内置15图数据到`data/wiki_dream_maps_20261226/`：原始dream_waves JSON、配置旧样本、可读MD、285行CSV；注记普通波wolf1..9按波数个位循环、Boss每10波按((n-10)%100)+10在10..100循环、popu同索引；该wiki默认数据旧于fresh（缺m0H/m8B、旧初始1级精华/旧hardness段），只作大概刷怪参考不覆盖线上真值。原版GameMap.getExpLib/Tower.fire/Monster.injured源码查清：每次有效fire调用offer+1（含散射/Divided/Light每目标/Combo额外弹），直接致死bullet.srcTower.offer+20，满级塔不分母；floor份额后余数按塔顺序逐1分配；梦境towersExp来自服务端开局/回合响应而非客户端kill自增。记录到docs/dream_rules_reference_20261226.md，发现项目现按projectile_count一次加份额、kill用last_hit_tower可能含DoT的偏差待改。
 
-- **真实游玩6波脱敏抓包入库，经验结算首次实证**：用户授权被动抓取的真实通讯19:11快照（70事件/6组pk_wolfs/7次upgrade；zip及脱敏事件）入`data/dream_live_capture_20261226_1911/`，笔记`docs/dream_live_capture_20261226_1911.md`。6/6 sign success、spend{}、dp10→10、killed_sum5→11；exp是下一波总池：sum(exp_tower)==本轮before.exp且回包after.exp==下轮总池；每塔无升级+份额，有升级先扣旧级expMax再加份额6/6吻合（4_0 Lv7 exp812升8扣491＋份额572→893等）。Boss k10礼物baoxiang_A=1在完胜后进properties；wolfs给下一波，prev_wolfs刚打key。升级回包data{}，金币波奖用fresh build_cost推算约138/146/160/151/112/119属推导非实测公式。仍缺漏怪/失败dp、非空spend、Boss回点（dp满10未观察）、下一波exp池与金币精确公式；被动抓包继续，未改用户代理/游戏，不宣称完整公式已得。
 
-- **真实漏怪失败与战斗造墙样本确认规则**：冻结19:18 88事件/7组pk入`data/dream_live_capture_20261226_1918/`，笔记`docs/dream_live_capture_20261226_1918.md`。玩家故意漏2只weisuol：请求sign failed、failed_num2、failed_wolfs两只、spend{}、exp_tower总1320；回包rc0 dp10→8（普通各扣1），killed_sum11→12（失败也计波），status1继续给下一波wolf3。失败波仍完整分经验：4_0已升Lv13先扣1149再+816→1067；8_3 2070+504→2574；exp1320→1335下一池。wall9_5先remove data:true再create qiang wall data:{}；回包仍保留该墙。用户澄清：拆9_5发生在点击开始前，重建发生在战斗中→本样本只实证战前拆墙/战中建墙，未实证战中拆墙或卖塔。源码Wall.sendSell无战斗拦截且梦中不退款（仍待实机验证）、Tower.sendSell有战斗拦截；新建wall按buildCost扣10。由升级172+新墙10推算R7波次金币约115（自动报告105漏算墙费，已笔记纠正），仍推导待直接前后快照。properties不变；下一波gift card.mc1尚未入账，失败样本验证gift随下一波待得而非立刻发。
 
-- **三轮无升级实测直接金币奖励并确认物品gift入账**：冻结19:24 106事件/10组pk（9成功1失败）到`data/dream_live_capture_20261226_1924/`，笔记`docs/dream_live_capture_20261226_1924.md`。R8-R10无任何花费：gold2703→2851(+148)→2994(+143)→3146(+152)，三轮成功均正向但非固定；exp池1335→1478→1498→1567且逐塔入账10/10成立（4_0 Lv13：1067→2138→3460→4881；8_3 Lv3：2574→2838→2994→3071），dp8普通成功不变。修正“每波都送随机道具”：gift在上一回包随下一波预告，可能为空；R7失败后下一波wolf3 gift card.mc1，R8完胜后实入账card.mc4→5；R8回包下一波wolf4 gift snarp.dicicao2(初级地刺草)1，R9完胜后实入账0→1；R9/R10回包下一波wolf5/6 gift{}，R10后properties不变。成功pk回包直接更新properties无额外领取；金币/经验/掉落概率公式仍待更多不同样本。
 
 - **真实游玩10轮经验/金币/奖励资料总表并入参考**：`docs/dream_rules_reference_20261226.md`新增§七，逐轮列gold/dp/killed_sum/exp池/exp_tower/塔等级经验/升级扣费/下一波及gift入账，并把旧“未知”改为实测后剩余缺口。已实证：10/10满池分配、成功失败都结算塔经验、升级先扣旧级、Boss完胜给箱、普通漏2实扣2、三轮无花费直接金币+148/+143/+152、gift提前随下一波且可能空，成功才入账。仍未实证Boss漏扣3/dp不足10完胜回1/dp0结束/非空spend/战中拆塔卖塔/魔铲/合成/开箱；金币与经验池公式、gift概率只有有限样本不能硬猜，排行替代奖励需产品设计。
 
-- **真实战斗道具spend/Boss回点实测，参考升至15轮**：冻结`data/dream_live_capture_20261226_1934/`（142事件/15组pk），参考新增§八/笔记`docs/dream_live_capture_20261226_1934.md`。R11放库存dicicao2(5_1每击80共50次)与baozhatong1(4_3菜鸟单兵雷)，create_building snarp回data{}只扣背包、不扣金币；pk spend{"5_1":1,"4_3":1}，回包场上dicicao2 use_times49、单兵雷耗尽消失；R15 spend{"5_1":13}→use_times49→36，三次空spend期间保持49；确认spend是塔位→本回合触发次数，非金币，freezes/use_mc/mix仍0。三次连续升级4_0实际Lv13→16：扣expMax1315/1493/1683、费183+194+206=583，exp4881→390+份额1323=1713吻合；R11金币3146−583+波收入=2723→160推算。R15完胜boss20实际dp8→9并入账第二箱；直接金币R12-R15=+168/+183/+172/+127，累计7轮直接金币。仍缺Boss漏具体扣点/结束收尾/失败非空spend/魔铲合成等。
 
 - **用户拍板噩梦实现口径，停止追问已明确项**：参考新增§九。每个漏过Boss扣3（特殊多Boss支持时按每只各3，不封成整波3）；结束/放弃暂离/箱带回等已明确规则不再实测追问；失败且本回合用了道具仍按实际使用扣次数、不返还。成功spend样本仅作计数实证，失败同口径为用户确认；后续工作转向实现与仍缺的公式/动作。
 
@@ -194,11 +187,9 @@
 
 - **DoT/陷阱击杀不再冒领塔经验击杀份额**：原版+20归属直接致死子弹；项目旧on_died按last_hit_tower，会被之前命中留下的塔在毒伤随后致死时误领。Enemy新增kill_offer_tower，EnemyDamage在HP首次<=0瞬间冻结归因：仅source是塔、非direct、damage_kind空（直接弹/范围）才非空；毒/火/诅咒direct状态伤害、链接、陷阱、环境致死清空。battle_spawn.on_died只用kill_offer_tower.add_offer(20)，last_hit_tower保留给其它统计。enemy.gd行数约束已调整回1000内。nightmare_exp_check、normal_death_fade_check、death_delay_check、burst_death_check、burn_cold_damage_check、architecture均PASS；随后已补`kill_offer_attribution_check`真实战斗行为回归：塔打伤但毒伤收尾→塔offer保持0；塔直接致死→获+20；测试PASS并加入关键清单（现170项，本轮未重新完整跑全量）。
 
-- **被动抓包扩展至47轮，金币公式复核并修正Boss高段人口**：新快照`data/dream_live_capture_20261226_2008/`（316事件/47组pk；含后续塔建造/镶嵌等新动作原始记录）。用干净无动作轮核对金币模型：32轮中31轮吻合，仅Boss50(score50)实测+159而预测175；wiki默认m2A popu[50]=19，按17预测159精确。已在nightmare_gold_prediction对m2A Boss键采用实测校准人口17（Boss10/20/50均验证），dream_gold_formula_check加Boss50案例通过、nightmare_run_framework_check通过；待以后真实Boss高段样本继续验证30/40/60等。全量170本轮被启动但长时间停在前段，已终止不报全量成功。
 
 - **噩梦框架/份额归因修正后完整全量通过**：重启完整关键清单从头跑完，170通过/0失败/共170，日志ERROR行0。覆盖NightmareRun框架、真实金币公式16案例（含Boss50校准）、实际fire份额与毒杀归因、DoT死亡及既有功能。此前一次全量停滞已终止，不算通过；本次为完整重跑实测结果。
 
-- **最终真实抓包912事件/103回包入库，修正负dp与failed_num口径**：冻结`data/dream_live_capture_20261226_2100/`，笔记`docs/dream_live_capture_final_20261226.md`。抓包已停、代理证书恢复；99success/4failed完整回包+2次断连无回包(seq645/815)。failed_num是扣点总数不是漏狼个数：末轮列3普通+1Boss→failed_num6，dp4→-2；dp不clamp0，<=0结束并自动user.get恢复dmid null/dmap_free1。AMF3原始jsonl dp为U29需符号还原。金币公式对最终41个无dmap写动作直接正收入轮41/41吻合。NightmareRun修为允许dp负值并更新断言通过。新原始动作含塔建造、embed_gem等已冻结未全接。
 
 - **噩梦局间服务与Profile持久化落地**：新增`NightmareService`（当前局快照、首进免费标记、继续局免费、免费用后付费需显式ticket_consumer成功、结束局保留待确认、begin_new_cycle重置免费、不暗扣真实库存）与`nightmare_service_check`；ProfileSnapshot/SaveCoordinator升v3新增nightmare字段，PlayerProfile快照/恢复接入，旧档默认兼容。专项service、profile_snapshot、player_profile、player_profile_restore、profile_bootstrap、nightmare_run_framework、architecture均PASS；关键清单增service测试（171项，本轮未重跑完整全量）。仍未接入口UI/真实战斗/现实奖励结算。
 
@@ -256,7 +247,6 @@
 
 - **从最终103回包提取噩梦真实下一波序列，供替换主线波次生成**：新增`data/dream_offline_m2a_observed_waves.json`，after_score→next_wolfs_type/key/data/gift共102个观测（score6..109缺断连90/100，score0..5开局前未知；例score9下一波boss20 10只，score10→wolf1 9只，score109→Boss key10 12只）。离线参考数据不是服务端生成公式，尚未接入运行波次生成。
 
-- **新增噩梦波次资料源NightmareWaveCatalog**：读取最终抓包观测after_score→下一波type/key/data，真实例score8→wolf9十只、score9→boss10十二只、score109→boss10循环十二只；缺采score90/开局前分数明确回退wiki默认近似并标source，未知地图空。新nightmare_wave_catalog_check PASS并加清单共177项；architecture PASS，仅数据源尚未接到BattleWaves生成。
 
 - **真实观测波次可构建固定有序WaveEntry**：WaveEntry新增scripted_enemy_ids，BattleWaves.compose_wave在该列表非空时按服务端观测顺序逐个EnemyData映射，不再主线权重抽取；NightmareWaveCatalog.build_wave_entry把score9→Boss10的12只真实列表构建为Boss WaveEntry(count12/order完整/唯一类型与等权备用池)；缺采score90回退wiki仍可构建。interval=3秒为显式离线近似，未逐帧核对实抓时机。catalog/architecture PASS；尚未拿这些Entry替换实际on_wave_requested开波。
 
@@ -266,15 +256,11 @@
 
 - **真实start_normal_wave固定序列行为断言PASS**：managed_scene_check在自动attach后真实rt.start_normal_wave()（score0 wiki回退固定普通序列）→检查rt.waves._wave_composition所有EnemyData.wolf_id与实际构造的scripted_enemy_ids顺序/数量逐项相等、tier NORMAL，不为主线WaveProgram随机；stop_wave后继续建塔/三波结算全部8项PASS exit0。此前仅构造对象断言，现有真实开波实际组成验证；尚未逐只等待生成并实战击退。
 
-- **真实受管开波首个Enemy节点出生验证**：managed_scene_check在start_normal_wave首拍后读真实enemy_container，有1只Enemy节点（9只序列第一只），其data.wolf_id顺序等于固定抓包序列前缀；再stop重新托管三波回归。现在9项PASS/exit0：从波次组成锁定到真实节点首只出生均符合。尚未等待完整9只生成/实战击杀/自动清波及精确血量时序。
 
-- **固定抓包序列9只真实Enemy全部出生并按序验证**：managed_scene_check在rt.start_normal_wave首拍后按真实_spawn_beat推进（清wave_wait步），rt.enemy_container实际9个Enemy节点wolf_id序列与抓包固定序列完全一致；后续三波自动托管回归全过。当前10项PASS/exit0。仍为手动推进真实刷怪节拍+手动漏怪回调，不等于玩家真实攻击击杀/自然清波或已核对血量倍率。
 
-- **噩梦spend开始读取真实陷阱本回合使用次数**：Recorder.capture_spend遍历runtime.trap_container的Trap.uses_used_wave>0按%x_y→次数；settlement_arguments/会话offline在未显式提供spend时用该真实采集，否则传参优先。managed_scene/architecture PASS仅代码编译与回归；尚未搭建真实触发陷阱用例验证spend与抓包一致，不冒称已实测。
 
 - **真实Trap计数→spend坐标键采集断言PASS**：recorder_check在真实rt.trap_container添加Trap节点设cell2,3/uses_used_wave13→capture_spend()严格{"2_3":13}；设0→空表不写。原生陷阱触发计数累加本身由既有trap_behavior_check覆盖，本轮未新增实际敌人踩陷阱端到端。
 
-- **固定抓包波次/真实生成/spend采集等改动后完整全量通过**：run_key_tests从头跑完，结果见本轮报告（脚本抓包波、真实9只生成、三波自动结算、Router端到端、spend采集均含）。
 
 - **首次真实自然清波端到端通过**：新nightmare_natural_clear_check真实场景自动attach建塔、start_normal_wave生成9只固定序列Enemy、验证wave_remaining=9；逐只由真实Tower来源伤害击杀，等待真实死亡生命周期，不直接调on_wave_cleared。自然remaining归零触发唯一受管结算：run score1、dp10（全清不漏应保持10）、next1048，真实tower.exp1018/offer0正确，无双结算。6项PASS exit0（本轮最终无资源告警）。仍属单波普通实际死亡，不含Boss实战、真实塔全自动攻击过程、梦境数值倍率；已加入清单178，未重跑全量。
 
