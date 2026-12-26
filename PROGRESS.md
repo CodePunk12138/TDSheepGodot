@@ -185,6 +185,8 @@
 
 - **噩梦真实采集→镜像→服务→回写全桥完整173项回归通过**：从头跑完173通过/0失败/共173，日志ERROR行0；包含dream_gold_formula_check、nightmare_run_framework_check、kill_offer_attribution_check、nightmare_service_check、nightmare_status_ui_check、nightmare_battle_recorder_check及全部既有测试。
 
+- **噩梦受管战斗会话第一版落地**：新增NightmareBattleSession.attach(runtime)仅活动run有效时持有同一run+已绑定recorder并镜像已有塔；settle_round仅在同run仍活动时委派服务结算回写清offer；detach失效拒绝。真实战斗夹具覆盖无局拒绝/同对象/扣点经验回写/失效，recorder PASS。仍显式调用，未自动挂BattleWaves/启动UI，旧distribute未切换。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
