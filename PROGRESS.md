@@ -215,6 +215,8 @@
 
 - **受管噩梦开波入口切到真实观测固定序列**：BattleRuntime.start_normal_wave与BattleWaves.on_wave_requested在受管offline_test_mode下优先NightmareWaveCatalog.build_wave_entry(m2A,run.score)提交固定有序WaveEntry，不再用主线normal_wave_entry/权重池；旧普通流程未动。architecture、wave_logic_check、managed_scene_check均PASS；尚未新增真实start_normal_wave后的逐个生成断言，仍须实际验证敌人顺序/数量/难度倍率与Boss行为。
 
+- **修正scripted普通波被主线WaveProgram绕过**：检查start_wave发现普通scripted WaveEntry仍会先走_try_start_program_wave导致固定序列无效；现在scripted_mode跳过主线program与tier!=BOSS拒绝，直接走compose_wave固定列表。Boss原本不走program也正常。architecture/wave_logic/managed_scene回归PASS；真实start_normal_wave后逐个生成断言仍待写。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
