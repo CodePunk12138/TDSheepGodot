@@ -101,6 +101,8 @@
 
 - **更正签到概率解释**：初版把everyday_gift的w当普通权重除以总和5.2，导致首档约3%、末档约19%；但w严格递增且末档恰为1.0，是累计概率阈值。已改为rng.randf()后取首个w>r的档，理论各档15%/5%/15%/15%/10%/5%/15%/15%/5%。4000次固定种子实测[623,212,576,566,412,210,570,610,221]全达且接近期望；仍属离线近似，不能证明服务器内部实现。daily_reward_config_check6 PASS并更新测试标题。随后从头运行完整关键清单：165通过/0失败/共165，日志ERROR行0。
 
+- **挑战/梦境线上配置变为可读目录**：新增只读`ChallengeConfigCatalog`消费`data/server_20261226/dmap_cfg_fresh.json`与`config_fresh_extract.json.activity.active_dmaps`。可读17张dmaps（名称剥离dmaps_n^本地化占位、难度/收益/间隔/规则），17张active集合与dmaps完全一致；每图6档活动奖励；dm_opt_cfg如pk_gold_factor=2/defeat_boss=1/tower_exp_limit=5；16个狼等级难度段查表（399→25、400→default100）；dm_building wall/tower模板。新增`challenge_config_catalog_check` 8项PASS。仅只读数据目录，尚未生成可玩挑战关卡/奖励UI/完整挑战规则，不把目录接入冒称玩法完成。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
