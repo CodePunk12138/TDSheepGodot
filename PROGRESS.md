@@ -155,6 +155,8 @@
 
 - **噩梦局间服务与Profile持久化落地**：新增`NightmareService`（当前局快照、首进免费标记、继续局免费、免费用后付费需显式ticket_consumer成功、结束局保留待确认、begin_new_cycle重置免费、不暗扣真实库存）与`nightmare_service_check`；ProfileSnapshot/SaveCoordinator升v3新增nightmare字段，PlayerProfile快照/恢复接入，旧档默认兼容。专项service、profile_snapshot、player_profile、player_profile_restore、profile_bootstrap、nightmare_run_framework、architecture均PASS；关键清单增service测试（171项，本轮未重跑完整全量）。仍未接入口UI/真实战斗/现实奖励结算。
 
+- **噩梦局经真实Profile落盘往返可恢复**：扩展nightmare_service_check，经SaveCoordinator.save/load真实user://文件到PlayerProfile.restore，恢复m2A进行中score1与免费用标记；13项PASS，临时文件清理。确认第71轮持久化不是仅字典往返；启动加载路径本来由ProfileBootstrap调用PlayerProfile.restore。仍未接UI/战斗。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
