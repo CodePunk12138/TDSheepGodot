@@ -193,6 +193,8 @@
 
 - **离线重放模式跑通真实战斗夹具整轮端到端**：活动m2A新局attach真实runtime并显式启用离线模式（初始池1018），真实塔exp0/offer7、记录漏普通1，settle_offline_test_round传spend5_1:2；验证failed、唯一塔获整池1018、镜像与真实塔exp1018/offer0、score1、下一池1048、dp10→9。recorder PASS。仍显式手动调用，未自动挂Wave/UI。
 
+- **受管离线噩梦真实波次清空钩子首次跑通**：Session静态唯一受管实例/active_for/detach；battle_scene_root在已有活动Service局+nightmare时自动attach并enable离线；BattleWaves.on_wave_cleared检测后只调settle_offline_test_round，成功跳过旧distribute/主线金银经验通关。真实runtime夹具直接rt.waves.on_wave_cleared()→塔exp1018/offer0、run score1/dp9/next1048，仅一次新结算；architecture/recorder/exp PASS。尚未把大本营Start按钮切真实场景，自动多轮/真实spend仍待。
+
 ### 稳定性
 
 - 修正 `boss_invasion_check` 的过期假设：加入显示深度排序后，`enemy_container.get_child(0)` 是最前显示单位，不再是首个生成单位；测试现读取实际生成名单的槽位 0 验证“第一槽必须是 Boss”。复跑 PASS。
